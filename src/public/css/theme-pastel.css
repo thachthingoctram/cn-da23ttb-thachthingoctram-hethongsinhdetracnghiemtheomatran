@@ -1,0 +1,1083 @@
+/* theme-pastel.css — giao diện pastel + hiệu ứng dùng chung cho các trang danh mục.
+   Nạp SAU catalog.css:  <link rel="stylesheet" href="/css/theme-pastel.css" /> */
+
+/* ===== Ghi đè giao diện các trang danh mục (đặt sau catalog.css) ===== */
+.catalog-page {
+    --u-grad: linear-gradient(135deg, #4f6bff, #8b5cf6);
+    --u-ink: #0f172a;
+    --u-line: #e3e8f4;
+}
+
+/* Tiêu đề trang */
+.catalog-page .catalog-heading .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #4f6bff;
+}
+.catalog-page .catalog-heading h1 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--u-ink);
+}
+.catalog-page .catalog-heading p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+.catalog-primary {
+    background: linear-gradient(135deg, #4f6bff, #8b5cf6) !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    padding: 0.65rem 1.3rem !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    box-shadow: 0 10px 22px rgba(91, 99, 246, 0.35) !important;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+.catalog-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(91, 99, 246, 0.45) !important;
+}
+
+/* Thẻ thống kê: nền gradient đậm, chữ trắng */
+.catalog-page .catalog-stats {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+    margin-bottom: 1.5rem;
+}
+.catalog-page .catalog-stat {
+    position: relative !important;
+    overflow: hidden !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "label icon"
+        "value icon"
+        "note  note";
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.15rem;
+    min-height: 0 !important;
+    padding: 1.3rem 1.4rem !important;
+    border: 0 !important;
+    border-radius: 18px !important;
+    color: #fff !important;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+.catalog-page .catalog-stat:hover {
+    transform: translateY(-3px);
+}
+.catalog-page .catalog-stat.stat-blue {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.3) !important;
+}
+.catalog-page .catalog-stat.stat-purple {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+    box-shadow: 0 14px 28px rgba(124, 58, 237, 0.3) !important;
+}
+.catalog-page .catalog-stat.stat-green {
+    background: linear-gradient(135deg, #10b981, #047857) !important;
+    box-shadow: 0 14px 28px rgba(5, 150, 105, 0.3) !important;
+}
+.catalog-page .catalog-stat.stat-amber {
+    background: linear-gradient(135deg, #f97316, #c2410c) !important;
+    box-shadow: 0 14px 28px rgba(234, 88, 12, 0.3) !important;
+}
+/* Vòng tròn trang trí */
+.catalog-page .catalog-stat::before,
+.catalog-page .catalog-stat::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    border-radius: 50% !important;
+    background: none !important;
+    pointer-events: none;
+}
+.catalog-page .catalog-stat::after {
+    width: 150px !important;
+    height: 150px !important;
+    right: -45px !important;
+    bottom: -70px !important;
+    top: auto !important;
+    left: auto !important;
+    border: 22px solid rgba(255, 255, 255, 0.13) !important;
+}
+.catalog-page .catalog-stat::before {
+    width: 70px !important;
+    height: 70px !important;
+    right: 70px !important;
+    top: -40px !important;
+    bottom: auto !important;
+    left: auto !important;
+    border: 0 !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+.catalog-page .catalog-stat > * {
+    position: relative;
+    z-index: 1;
+    margin: 0 !important;
+}
+.catalog-page .catalog-stat-icon {
+    grid-area: icon;
+    display: grid !important;
+    place-items: center;
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 15px !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #fff !important;
+    font-size: 1.45rem !important;
+}
+.catalog-page .catalog-stat-icon i {
+    color: #fff !important;
+}
+.catalog-page .catalog-stat-label {
+    grid-area: label;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+.catalog-page .catalog-stat strong {
+    grid-area: value;
+    font-size: 2.3rem !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: #fff !important;
+}
+.catalog-page .catalog-stat small {
+    grid-area: note;
+    margin-top: 0.45rem !important;
+    font-size: 0.8rem !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Khung danh sách */
+.catalog-page .catalog-panel {
+    background: #fff;
+    border: 1px solid var(--u-line) !important;
+    border-radius: 18px !important;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 10px 28px rgba(30, 50, 90, 0.06) !important;
+    overflow: hidden;
+}
+.catalog-page .catalog-heading-icon {
+    display: grid !important;
+    place-items: center;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 13px !important;
+    background: var(--u-grad) !important;
+    color: #fff !important;
+    font-size: 1.15rem !important;
+    box-shadow: 0 8px 18px rgba(91, 99, 246, 0.3);
+}
+.catalog-page .catalog-heading-icon i {
+    color: #fff !important;
+}
+.catalog-page .catalog-panel-heading h2 {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: var(--u-ink) !important;
+}
+.catalog-page .catalog-panel-heading p {
+    font-size: 0.85rem !important;
+    color: #64748b !important;
+}
+.catalog-page .result-count {
+    padding: 0.35rem 0.9rem !important;
+    border-radius: 999px !important;
+    background: #eef2ff !important;
+    border: 1px solid #d3dcff !important;
+    color: #3b4fd8 !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+}
+
+/* Thanh tìm kiếm và lọc */
+.catalog-page .catalog-search {
+    border: 1px solid #dbe1ec !important;
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+.catalog-page .catalog-search:focus-within {
+    border-color: #4f6bff !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px rgba(79, 107, 255, 0.15);
+}
+.catalog-page .catalog-search i {
+    color: #4f6bff !important;
+}
+.catalog-page .catalog-search input,
+.catalog-page .catalog-filter {
+    font-size: 0.92rem !important;
+}
+.catalog-page .catalog-filter {
+    border-color: #dbe1ec !important;
+    border-radius: 12px !important;
+}
+.catalog-page .catalog-filter:focus {
+    border-color: #4f6bff !important;
+    box-shadow: 0 0 0 3px rgba(79, 107, 255, 0.15) !important;
+}
+
+/* Bảng */
+.catalog-page .catalog-table thead th {
+    background: #eef2ff !important;
+    color: #3b4a8a !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
+    padding: 0.85rem 1rem !important;
+    border-bottom: 1px solid #d9e0fb !important;
+    white-space: nowrap;
+}
+.catalog-page .catalog-table tbody td {
+    padding: 1rem !important;
+    font-size: 0.9rem !important;
+    color: #334155;
+    border-color: #eef1f6 !important;
+    transition: background 0.12s ease;
+}
+.catalog-page .catalog-table tbody td strong,
+.catalog-page .catalog-table tbody td b {
+    font-size: 0.95rem;
+    color: var(--u-ink);
+}
+.catalog-page .catalog-table tbody td small {
+    font-size: 0.8rem;
+}
+.catalog-page .catalog-table tbody tr:hover td {
+    background: #f5f7ff !important;
+}
+.catalog-page .catalog-table tbody td:last-child button:hover,
+.catalog-page .catalog-table tbody td:last-child a:hover {
+    background: #eef2ff !important;
+    border-color: #c7d2fe !important;
+    color: #3b4fd8 !important;
+}
+.catalog-page .catalog-table-footer {
+    background: #f8fafc;
+    border-top: 1px solid var(--u-line);
+    font-size: 0.85rem !important;
+    color: #64748b;
+}
+.catalog-page .catalog-table-footer .btn {
+    border: 1px solid #dbe1ec;
+    border-radius: 10px;
+    background: #fff;
+    font-weight: 600;
+}
+.catalog-page .catalog-table-footer .btn:hover {
+    border-color: #4f6bff;
+    color: #3b4fd8;
+}
+
+/* Modal */
+.catalog-modal {
+    border: 0 !important;
+    border-radius: 18px !important;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25) !important;
+}
+.catalog-modal .modal-header {
+    background: linear-gradient(135deg, #eef2ff, #f5f0ff) !important;
+    border-bottom: 1px solid #dfe5fb !important;
+    padding: 1.2rem 1.5rem !important;
+}
+.catalog-modal .modal-header .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #4f6bff;
+}
+.catalog-modal .modal-title {
+    font-weight: 800 !important;
+    color: var(--u-ink, #0f172a) !important;
+}
+.catalog-modal .modal-body {
+    padding: 1.4rem 1.5rem !important;
+}
+.catalog-modal .form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+}
+.catalog-modal .form-control,
+.catalog-modal .form-select {
+    border-color: #dbe1ec;
+    border-radius: 10px;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+.catalog-modal .form-control:focus,
+.catalog-modal .form-select:focus {
+    border-color: #4f6bff;
+    box-shadow: 0 0 0 3px rgba(79, 107, 255, 0.15);
+}
+.catalog-modal .modal-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e3e8f4;
+    padding: 0.9rem 1.5rem !important;
+}
+.catalog-modal .modal-footer .btn-light {
+    border: 1px solid #dbe1ec;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+}
+
+@media (max-width: 1199.98px) {
+    .catalog-page .catalog-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 575.98px) {
+    .catalog-page .catalog-stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .catalog-page .catalog-stat,
+    .catalog-primary {
+        transition: none;
+    }
+    .catalog-page .catalog-stat:hover,
+    .catalog-primary:hover {
+        transform: none;
+    }
+}
+
+/* ===== Phần "Quản lý chương và chuẩn đầu ra" ===== */
+#academicCatalog > .p-3,
+#academicCatalog > .tab-content {
+    padding: 1.25rem 1.5rem !important;
+}
+#academicCatalog .form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+}
+#academicCatalog .form-control,
+#academicCatalog .form-select,
+#academicCatalog .ts-control {
+    border-color: #dbe1ec;
+    border-radius: 10px;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+    font-size: 0.92rem;
+}
+#academicCatalog .form-control:focus,
+#academicCatalog .form-select:focus,
+#academicCatalog .ts-wrapper.focus .ts-control {
+    border-color: #4f6bff;
+    box-shadow: 0 0 0 3px rgba(79, 107, 255, 0.15);
+}
+.ts-dropdown {
+    border-radius: 12px;
+    border-color: #dbe1ec;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+}
+.ts-dropdown .active {
+    background: #eef2ff;
+    color: #3b4fd8;
+}
+
+/* Tab dạng viên thuốc */
+#academicCatalog .nav-tabs {
+    gap: 0.4rem;
+    margin: 0 1.5rem;
+    padding: 0.35rem !important;
+    border: 1px solid #e3e8f4;
+    border-radius: 14px;
+    background: #f4f6fc;
+    width: fit-content;
+    max-width: calc(100% - 3rem);
+    flex-wrap: wrap;
+}
+#academicCatalog .nav-tabs .nav-link {
+    border: 0;
+    border-radius: 10px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+#academicCatalog .nav-tabs .nav-link:hover {
+    background: #e6ebfb;
+    color: #3b4fd8;
+}
+#academicCatalog .nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #4f6bff, #8b5cf6);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(91, 99, 246, 0.3);
+}
+
+#academicCatalog .tab-pane h5 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+#academicCatalog .tab-pane h6 {
+    font-weight: 700;
+    color: #0f172a;
+}
+#academicCatalog .btn-primary {
+    background: linear-gradient(135deg, #4f6bff, #8b5cf6);
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+}
+#academicCatalog .btn-primary:disabled {
+    background: #c9d0e6;
+    opacity: 1;
+}
+#academicCatalog .btn-light {
+    border: 1px solid #dbe1ec;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    background: #fff;
+}
+
+/* Khung form thêm / sửa */
+#chapterForm,
+#outcomeForm,
+#linkForm {
+    border: 1px solid #d9e0fb !important;
+    border-left: 4px solid #6d6bf7 !important;
+    border-radius: 14px !important;
+    background: #f7f8ff;
+    padding: 1.2rem 1.25rem !important;
+}
+
+/* Bảng trong các tab */
+#academicCatalog .table-responsive {
+    border: 1px solid #e3e8f4;
+    border-radius: 12px;
+}
+#academicCatalog .table {
+    margin-bottom: 0;
+    --bs-table-hover-bg: #f5f7ff;
+}
+#academicCatalog .table thead th {
+    background: #eef2ff;
+    color: #3b4a8a;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #d9e0fb;
+}
+#academicCatalog .table tbody td {
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+    border-color: #eef1f6;
+}
+#academicCatalog .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+#academicCatalog .table tbody td.text-muted[colspan] {
+    padding: 2rem 1rem;
+}
+#linkChapterName {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3b4fd8 !important;
+    font-weight: 600;
+}
+
+/* ===== Bảng màu mới + hiệu ứng chuyển động ===== */
+@keyframes u-rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes u-float {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(-10px, -12px) scale(1.08);
+    }
+}
+@keyframes u-pop {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Nút chính: gradient 3 màu, trượt màu khi rê chuột */
+.catalog-primary,
+#academicCatalog .btn-primary:not(:disabled),
+#academicCatalog .nav-tabs .nav-link.active,
+.catalog-page .catalog-heading-icon {
+    background-image: linear-gradient(
+        120deg,
+        #4f46e5,
+        #9333ea 50%,
+        #db2777,
+        #9333ea 85%,
+        #4f46e5
+    ) !important;
+    background-size: 220% 100% !important;
+    background-position: 0% 0 !important;
+    transition:
+        background-position 0.6s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease !important;
+}
+.catalog-primary:hover,
+#academicCatalog .btn-primary:not(:disabled):hover,
+#academicCatalog .nav-tabs .nav-link.active:hover {
+    background-position: 100% 0 !important;
+}
+.catalog-primary:active,
+#academicCatalog .btn-primary:not(:disabled):active {
+    transform: scale(0.97) !important;
+}
+.catalog-primary {
+    box-shadow: 0 10px 24px rgba(147, 51, 234, 0.35) !important;
+}
+.catalog-primary:hover {
+    box-shadow: 0 16px 32px rgba(219, 39, 119, 0.35) !important;
+}
+.catalog-primary i {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.catalog-primary:hover i {
+    transform: rotate(90deg);
+}
+.catalog-page .catalog-heading .eyebrow,
+.catalog-modal .modal-header .eyebrow {
+    color: #7c3aed;
+}
+
+/* Thẻ thống kê: màu mới, hiện dần, vệt sáng lướt qua khi rê chuột */
+.catalog-page .catalog-stat {
+    background-size:
+        250% 100%,
+        100% 100% !important;
+    background-position:
+        160% 0,
+        0 0 !important;
+    background-repeat: no-repeat !important;
+    animation: u-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        background-position 0.9s ease !important;
+}
+.catalog-page .catalog-stat:nth-child(1) {
+    animation-delay: 0.05s;
+}
+.catalog-page .catalog-stat:nth-child(2) {
+    animation-delay: 0.13s;
+}
+.catalog-page .catalog-stat:nth-child(3) {
+    animation-delay: 0.21s;
+}
+.catalog-page .catalog-stat:nth-child(4) {
+    animation-delay: 0.29s;
+}
+.catalog-page .catalog-stat:hover {
+    transform: translateY(-6px) !important;
+    background-position:
+        -60% 0,
+        0 0 !important;
+}
+.catalog-page .catalog-stat.stat-blue {
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.28) 50%,
+            transparent 58%
+        ),
+        linear-gradient(135deg, #2563eb, #0891b2) !important;
+    box-shadow: 0 14px 28px rgba(14, 116, 204, 0.32) !important;
+}
+.catalog-page .catalog-stat.stat-green {
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.28) 50%,
+            transparent 58%
+        ),
+        linear-gradient(135deg, #047857, #0d9488) !important;
+    box-shadow: 0 14px 28px rgba(13, 148, 136, 0.32) !important;
+}
+.catalog-page .catalog-stat.stat-amber {
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.28) 50%,
+            transparent 58%
+        ),
+        linear-gradient(135deg, #ea580c, #e11d48) !important;
+    box-shadow: 0 14px 28px rgba(225, 29, 72, 0.3) !important;
+}
+.catalog-page .catalog-stat.stat-purple {
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.28) 50%,
+            transparent 58%
+        ),
+        linear-gradient(135deg, #6d28d9, #c026d3) !important;
+    box-shadow: 0 14px 28px rgba(162, 39, 214, 0.32) !important;
+}
+.catalog-page .catalog-stat:hover.stat-blue {
+    box-shadow: 0 22px 40px rgba(14, 116, 204, 0.42) !important;
+}
+.catalog-page .catalog-stat:hover.stat-green {
+    box-shadow: 0 22px 40px rgba(13, 148, 136, 0.42) !important;
+}
+.catalog-page .catalog-stat:hover.stat-amber {
+    box-shadow: 0 22px 40px rgba(225, 29, 72, 0.4) !important;
+}
+.catalog-page .catalog-stat:hover.stat-purple {
+    box-shadow: 0 22px 40px rgba(162, 39, 214, 0.42) !important;
+}
+/* Vòng tròn trang trí trôi nhẹ */
+.catalog-page .catalog-stat::after {
+    animation: u-float 5s ease-in-out infinite alternate;
+}
+.catalog-page .catalog-stat::before {
+    animation: u-float 7s ease-in-out infinite alternate-reverse;
+}
+.catalog-page .catalog-stat-icon {
+    transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.catalog-page .catalog-stat:hover .catalog-stat-icon {
+    transform: rotate(-10deg) scale(1.14);
+}
+.catalog-page .catalog-stat strong {
+    transform-origin: left center;
+    animation: u-pop 0.6s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Khung nội dung hiện dần, nổi lên khi rê chuột */
+.catalog-page .catalog-panel {
+    animation: u-rise 0.6s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    transition: box-shadow 0.25s ease;
+}
+.catalog-page .catalog-panel + .catalog-alert + .catalog-panel,
+.catalog-page #academicCatalog {
+    animation-delay: 0.42s;
+}
+.catalog-page .catalog-panel:hover {
+    box-shadow:
+        0 2px 4px rgba(15, 23, 42, 0.05),
+        0 18px 40px rgba(91, 70, 229, 0.1) !important;
+}
+.catalog-page .catalog-heading-icon {
+    box-shadow: 0 8px 18px rgba(147, 51, 234, 0.32);
+}
+.catalog-page .catalog-panel:hover .catalog-heading-icon {
+    background-position: 100% 0 !important;
+}
+.catalog-page .result-count {
+    background: #f3e8ff !important;
+    border-color: #e3ccfb !important;
+    color: #7e22ce !important;
+}
+
+/* Bảng: dòng hiện lần lượt, vạch màu bên trái khi rê chuột */
+.catalog-page .table thead th {
+    background: #f1edff !important;
+    color: #4c3a94 !important;
+    border-bottom-color: #dcd3fa !important;
+}
+.catalog-page .table tbody tr {
+    animation: u-rise 0.35s ease backwards;
+}
+.catalog-page .table tbody tr:nth-child(2) {
+    animation-delay: 0.04s;
+}
+.catalog-page .table tbody tr:nth-child(3) {
+    animation-delay: 0.08s;
+}
+.catalog-page .table tbody tr:nth-child(4) {
+    animation-delay: 0.12s;
+}
+.catalog-page .table tbody tr:nth-child(5) {
+    animation-delay: 0.16s;
+}
+.catalog-page .table tbody tr:nth-child(n + 6) {
+    animation-delay: 0.2s;
+}
+.catalog-page .table tbody td {
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+.catalog-page .table tbody tr:hover td {
+    background: #f8f5ff !important;
+}
+.catalog-page .table tbody tr:hover td:first-child {
+    box-shadow: inset 4px 0 0 #9333ea;
+}
+.catalog-page .table tbody td:last-child button,
+.catalog-page .table tbody td:last-child a {
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+.catalog-page .table tbody td:last-child button:hover,
+.catalog-page .table tbody td:last-child a:hover {
+    transform: translateY(-2px) scale(1.08);
+    background: #f3e8ff !important;
+    border-color: #d8b4fe !important;
+    color: #7e22ce !important;
+}
+
+/* Ô nhập: viền tím khi đang nhập */
+.catalog-page .catalog-search:focus-within,
+.catalog-page .catalog-filter:focus,
+.catalog-page .form-control:focus,
+.catalog-page .form-select:focus,
+.catalog-modal .form-control:focus,
+.catalog-modal .form-select:focus,
+#academicCatalog .ts-wrapper.focus .ts-control {
+    border-color: #9333ea !important;
+    box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.16) !important;
+}
+.catalog-page .catalog-search i {
+    color: #9333ea !important;
+    transition: transform 0.2s ease;
+}
+.catalog-page .catalog-search:focus-within i {
+    transform: scale(1.2);
+}
+.catalog-page .catalog-table-footer .btn i {
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+.catalog-page .catalog-table-footer .btn:hover i {
+    transform: rotate(360deg);
+}
+.catalog-page .catalog-table-footer .btn:hover {
+    border-color: #9333ea;
+    color: #7e22ce;
+}
+
+/* Tab và form của phần chương / CĐR */
+#academicCatalog .nav-tabs .nav-link:hover:not(.active) {
+    background: #ece6fd;
+    color: #7e22ce;
+    transform: translateY(-1px);
+}
+#academicCatalog .nav-tabs .nav-link.active {
+    box-shadow: 0 8px 18px rgba(147, 51, 234, 0.32);
+}
+#chapterForm,
+#outcomeForm,
+#linkForm {
+    border-color: #e3d8fb !important;
+    border-left-color: #9333ea !important;
+    background: #faf7ff;
+}
+#chapterForm:not(.d-none),
+#outcomeForm:not(.d-none) {
+    animation: u-rise 0.3s ease backwards;
+}
+#linkChapterName {
+    background: #f3e8ff;
+    color: #7e22ce !important;
+}
+.ts-dropdown .active {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+/* Modal */
+.catalog-modal .modal-header {
+    background: linear-gradient(135deg, #eef0ff, #fbeefa) !important;
+    border-bottom-color: #e6dcf8 !important;
+}
+.modal.show .catalog-modal {
+    animation: u-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .catalog-page *,
+    .catalog-page *::before,
+    .catalog-page *::after,
+    .catalog-modal,
+    .catalog-primary {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ===== Bảng màu pastel (ghi đè màu ở các khối trên, giữ nguyên hiệu ứng) ===== */
+
+/* Thẻ thống kê: nền pastel, chữ đậm cùng tông */
+.catalog-page .catalog-stat {
+    border: 1px solid transparent !important;
+}
+.catalog-page .catalog-stat.stat-blue {
+    --st: #1e40af;
+    --st-icon: #2563eb;
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.7) 50%,
+            transparent 58%
+        ),
+        linear-gradient(135deg, #dbeafe, #cffafe) !important;
+    border-color: #bfdbfe !important;
+    box-shadow: 0 10px 24px rgba(96, 165, 250, 0.2) !important;
+}
+.catalog-page .catalog-stat.stat-green {
+    --st: #065f46;
+    --st-icon: #059669;
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.7) 50%,
+            transparent 58%
+        ),
+        linear-gradient(135deg, #d1fae5, #ccfbf1) !important;
+    border-color: #a7f3d0 !important;
+    box-shadow: 0 10px 24px rgba(52, 211, 153, 0.2) !important;
+}
+.catalog-page .catalog-stat.stat-amber {
+    --st: #9a3412;
+    --st-icon: #ea580c;
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.7) 50%,
+            transparent 58%
+        ),
+        linear-gradient(135deg, #ffedd5, #ffe4e6) !important;
+    border-color: #fed7aa !important;
+    box-shadow: 0 10px 24px rgba(251, 146, 60, 0.2) !important;
+}
+.catalog-page .catalog-stat.stat-purple {
+    --st: #5b21b6;
+    --st-icon: #7c3aed;
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.7) 50%,
+            transparent 58%
+        ),
+        linear-gradient(135deg, #ede9fe, #fae8ff) !important;
+    border-color: #ddd6fe !important;
+    box-shadow: 0 10px 24px rgba(167, 139, 250, 0.22) !important;
+}
+.catalog-page .catalog-stat:hover.stat-blue {
+    box-shadow: 0 18px 34px rgba(96, 165, 250, 0.32) !important;
+}
+.catalog-page .catalog-stat:hover.stat-green {
+    box-shadow: 0 18px 34px rgba(52, 211, 153, 0.32) !important;
+}
+.catalog-page .catalog-stat:hover.stat-amber {
+    box-shadow: 0 18px 34px rgba(251, 146, 60, 0.3) !important;
+}
+.catalog-page .catalog-stat:hover.stat-purple {
+    box-shadow: 0 18px 34px rgba(167, 139, 250, 0.34) !important;
+}
+
+.catalog-page .catalog-stat[class*="stat-"] strong,
+.catalog-page .catalog-stat[class*="stat-"] .catalog-stat-label {
+    color: var(--st) !important;
+}
+.catalog-page .catalog-stat[class*="stat-"] small {
+    color: var(--st) !important;
+    opacity: 0.8;
+}
+.catalog-page .catalog-stat[class*="stat-"] .catalog-stat-icon {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid #fff !important;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+    color: var(--st-icon) !important;
+}
+.catalog-page .catalog-stat[class*="stat-"] .catalog-stat-icon i {
+    color: var(--st-icon) !important;
+}
+.catalog-page .catalog-stat::after {
+    border-color: rgba(255, 255, 255, 0.6) !important;
+}
+.catalog-page .catalog-stat::before {
+    background: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Nút chính, tab đang chọn, icon tiêu đề: gradient pastel, chữ tím đậm */
+.catalog-primary,
+#academicCatalog .btn-primary:not(:disabled),
+#academicCatalog .nav-tabs .nav-link.active,
+.catalog-page .catalog-heading-icon {
+    background-image: linear-gradient(
+        120deg,
+        #c7d2fe,
+        #ddd6fe 45%,
+        #fbcfe8,
+        #ddd6fe 85%,
+        #c7d2fe
+    ) !important;
+    color: #4c1d95 !important;
+}
+.catalog-primary {
+    border: 1px solid #c4b5fd !important;
+    box-shadow: 0 8px 20px rgba(167, 139, 250, 0.28) !important;
+}
+.catalog-primary:hover {
+    box-shadow: 0 14px 28px rgba(244, 114, 182, 0.28) !important;
+}
+.catalog-primary i,
+.catalog-page .catalog-heading-icon i,
+#academicCatalog .btn-primary:not(:disabled) i {
+    color: #4c1d95 !important;
+}
+#academicCatalog .btn-primary:not(:disabled) {
+    border: 1px solid #c4b5fd !important;
+}
+#academicCatalog .btn-primary:disabled {
+    background: #eef0f5 !important;
+    border: 1px solid #e2e5ee !important;
+    color: #9aa3b5 !important;
+}
+.catalog-page .catalog-heading-icon {
+    border: 1px solid #ddd6fe !important;
+    box-shadow: 0 6px 14px rgba(167, 139, 250, 0.22) !important;
+}
+#academicCatalog .nav-tabs {
+    background: #faf8ff;
+    border-color: #ebe5fb;
+}
+#academicCatalog .nav-tabs .nav-link.active {
+    box-shadow: 0 6px 14px rgba(167, 139, 250, 0.25);
+}
+#academicCatalog .nav-tabs .nav-link:hover:not(.active) {
+    background: #f3eefe;
+    color: #6d28d9;
+}
+.catalog-page .catalog-heading .eyebrow,
+.catalog-modal .modal-header .eyebrow {
+    color: #8b5cf6;
+}
+
+/* Khung, bảng, ô nhập */
+.catalog-page .catalog-panel {
+    border-color: #ece8f8 !important;
+}
+.catalog-page .catalog-panel:hover {
+    box-shadow:
+        0 2px 4px rgba(15, 23, 42, 0.04),
+        0 16px 36px rgba(167, 139, 250, 0.14) !important;
+}
+.catalog-page .result-count,
+#linkChapterName {
+    background: #f5f0ff !important;
+    border-color: #e4dafb !important;
+    color: #6d28d9 !important;
+}
+.catalog-page .table thead th {
+    background: #f7f4ff !important;
+    color: #5b4b8a !important;
+    border-bottom-color: #e9e2fb !important;
+}
+.catalog-page .table tbody tr:hover td {
+    background: #fcfaff !important;
+}
+.catalog-page .table tbody tr:hover td:first-child {
+    box-shadow: inset 4px 0 0 #c4b5fd;
+}
+.catalog-page .table tbody td:last-child button:hover,
+.catalog-page .table tbody td:last-child a:hover {
+    background: #f5f0ff !important;
+    border-color: #ddd6fe !important;
+    color: #6d28d9 !important;
+}
+.catalog-page .catalog-search {
+    background: #fcfbff !important;
+    border-color: #e6e1f5 !important;
+}
+.catalog-page .catalog-search i {
+    color: #a78bfa !important;
+}
+.catalog-page .catalog-search:focus-within,
+.catalog-page .catalog-filter:focus,
+.catalog-page .form-control:focus,
+.catalog-page .form-select:focus,
+.catalog-modal .form-control:focus,
+.catalog-modal .form-select:focus,
+#academicCatalog .ts-wrapper.focus .ts-control {
+    border-color: #a78bfa !important;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2) !important;
+}
+.catalog-page .catalog-table-footer {
+    background: #fcfbff;
+    border-top-color: #ece8f8;
+}
+.catalog-page .catalog-table-footer .btn:hover {
+    border-color: #c4b5fd;
+    color: #6d28d9;
+}
+#chapterForm,
+#outcomeForm,
+#linkForm {
+    border-color: #ece5fc !important;
+    border-left-color: #c4b5fd !important;
+    background: #fdfbff;
+}
+.ts-dropdown .active {
+    background: #f5f0ff;
+    color: #6d28d9;
+}
+
+/* Modal */
+.catalog-modal .modal-header {
+    background: linear-gradient(135deg, #eef2ff, #fdf2f8) !important;
+    border-bottom-color: #ece5fc !important;
+}
+.catalog-modal .modal-footer {
+    background: #fcfbff;
+    border-top-color: #ece8f8;
+}

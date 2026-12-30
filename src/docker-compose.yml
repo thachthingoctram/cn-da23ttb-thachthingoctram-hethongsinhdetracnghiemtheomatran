@@ -1,0 +1,46 @@
+services:
+    mysql:
+        image: mysql:8.4
+        container_name: examgen-mysql
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+            MYSQL_DATABASE: ${DB_NAME}
+            TZ: Asia/Ho_Chi_Minh
+        command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+        ports:
+            - "3307:3306"
+        volumes:
+            - mysql_data:/var/lib/mysql
+            # Chỉ chạy lần đầu (khi volume còn trống): tạo bảng rồi thêm dữ liệu mẫu
+            - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+            - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_PASSWORD}"]
+            interval: 5s
+            timeout: 5s
+            retries: 30
+
+    app:
+        build: .
+        container_name: examgen-app
+        restart: unless-stopped
+        ports:
+            - "3000:3000"
+        environment:
+            PORT: 3000
+            DB_HOST: mysql
+            DB_PORT: 3306
+            DB_USER: root
+            DB_PASSWORD: ${DB_PASSWORD}
+            DB_NAME: ${DB_NAME}
+            SESSION_SECRET: ${SESSION_SECRET}
+            ADMIN_DEFAULT_PASSWORD: ${ADMIN_DEFAULT_PASSWORD:-Admin@123}
+            LECTURER_DEFAULT_PASSWORD: ${LECTURER_DEFAULT_PASSWORD:-Giangvien@123}
+            TZ: Asia/Ho_Chi_Minh
+        depends_on:
+            mysql:
+                condition: service_healthy
+
+volumes:
+    mysql_data:

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Đơn vị | Quản trị QuizMatrix</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="/css/admin.css?v=7" />
+    </head>
+    <body class="adm-compact" data-layout="admin" data-page-title="Đơn vị">
+        <div id="sidebar-container"></div>
+        <div class="adm-main">
+            <div id="header-container"></div>
+            <main class="adm-content">
+                <section class="adm-hero">
+                    <div class="adm-hero-copy">
+                        <span class="adm-eyebrow"><i class="bi bi-diagram-3"></i> Quản trị › Đơn vị</span>
+                        <h1>Khoa và bộ môn</h1>
+                    </div>
+                    <div class="adm-hero-actions">
+                        <button class="adm-btn adm-btn-primary" type="button" id="createBtn"><i class="bi bi-plus-lg"></i> Thêm đơn vị</button>
+                    </div>
+                </section>
+
+                <section class="adm-stats" aria-label="Thống kê đơn vị">
+                    <div class="adm-stat">
+                        <span class="adm-stat-icon"><i class="bi bi-diagram-3"></i></span>
+                        <div><span>Tổng đơn vị</span><strong id="stTotal">—</strong><small>Khoa và bộ môn</small></div>
+                    </div>
+                    <div class="adm-stat sky">
+                        <span class="adm-stat-icon"><i class="bi bi-building"></i></span>
+                        <div><span>Khoa</span><strong id="stFaculty">—</strong><small>Đơn vị cấp trên</small></div>
+                    </div>
+                    <div class="adm-stat lemon">
+                        <span class="adm-stat-icon"><i class="bi bi-people"></i></span>
+                        <div><span>Bộ môn</span><strong id="stDept">—</strong><small>Trực thuộc khoa</small></div>
+                    </div>
+                    <div class="adm-stat peach">
+                        <span class="adm-stat-icon"><i class="bi bi-pause-circle"></i></span>
+                        <div><span>Ngừng hoạt động</span><strong id="stOff">—</strong><small>Không chọn được nữa</small></div>
+                    </div>
+                </section>
+
+                <section class="adm-panel">
+                    <div class="adm-panel-head">
+                        <div class="adm-panel-title">
+                            <i class="bi bi-list-nested"></i>
+                            <div><h2>Danh sách đơn vị</h2></div>
+                        </div>
+                        <span class="adm-count" id="unitCount">0 đơn vị</span>
+                    </div>
+                    <div class="adm-toolbar">
+                        <label class="adm-search">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input id="keyword" type="search" placeholder="Tìm tên khoa, bộ môn…" aria-label="Tìm đơn vị" />
+                        </label>
+                        <select class="form-select" id="typeFilter" aria-label="Lọc theo loại">
+                            <option value="">Tất cả loại</option>
+                            <option value="KHOA">Khoa</option>
+                            <option value="BO_MON">Bộ môn</option>
+                        </select>
+                        <select class="form-select" id="statusFilter" aria-label="Lọc theo trạng thái">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="HOAT_DONG">Đang hoạt động</option>
+                            <option value="NGUNG_HOAT_DONG">Ngừng hoạt động</option>
+                        </select>
+                    </div>
+                    <div class="adm-table-wrap">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Đơn vị</th>
+                                    <th>Loại</th>
+                                    <th>Trực thuộc</th>
+                                    <th class="text-end">Giảng viên</th>
+                                    <th class="text-end">Học phần</th>
+                                    <th>Trạng thái</th>
+                                    <th class="text-end">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="unitRows">
+                                <tr><td colspan="7" class="adm-empty">Đang tải…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="adm-table-foot">
+                        <span id="unitSummary">—</span>
+                        <button class="adm-btn adm-btn-ghost" type="button" id="refreshBtn" style="height:34px"><i class="bi bi-arrow-clockwise"></i> Làm mới</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div class="modal fade adm-modal" id="unitModal" tabindex="-1" aria-labelledby="unitModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form class="modal-content adm-form" id="unitForm" novalidate>
+                    <div class="modal-header">
+                        <div>
+                            <small>Đơn vị</small>
+                            <h5 class="modal-title" id="unitModalTitle">Thêm đơn vị</h5>
+                            <p>Bộ môn phải thuộc một khoa đang hoạt động.</p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="unitId" />
+                        <div class="mb-3">
+                            <span class="form-label d-block">Loại đơn vị</span>
+                            <div class="adm-switch" role="radiogroup" aria-label="Loại đơn vị">
+                                <label><input type="radio" name="loai" value="KHOA" checked /><span><i class="bi bi-building"></i> Khoa</span></label>
+                                <label><input type="radio" name="loai" value="BO_MON" /><span><i class="bi bi-people"></i> Bộ môn</span></label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="fName">Tên đơn vị <span class="text-danger">*</span></label>
+                            <input class="form-control" id="fName" maxlength="255" placeholder="Khoa Công nghệ thông tin" required />
+                        </div>
+                        <div class="mb-3" id="parentField" hidden>
+                            <label class="form-label" for="fParent">Thuộc khoa <span class="text-danger">*</span></label>
+                            <select class="form-select" id="fParent"><option value="">Chọn khoa</option></select>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label" for="fStatus">Trạng thái</label>
+                            <select class="form-select" id="fStatus">
+                                <option value="HOAT_DONG">Đang hoạt động</option>
+                                <option value="NGUNG_HOAT_DONG">Ngừng hoạt động</option>
+                            </select>
+                        </div>
+                        <div class="adm-error" id="unitError" role="alert"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="adm-btn adm-btn-ghost" data-bs-dismiss="modal">Huỷ</button>
+                        <button type="submit" class="adm-btn adm-btn-primary" id="unitSave"><i class="bi bi-check2"></i> Lưu đơn vị</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/layout.js?v=10"></script>
+        <script src="/js/admin-common.js?v=1"></script>
+        <script src="/js/admin-units.js?v=1"></script>
+    </body>
+</html>

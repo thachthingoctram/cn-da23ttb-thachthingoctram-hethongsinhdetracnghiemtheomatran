@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Ma trận đề | QuizMatrix</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/catalog.css" />
+        <link rel="stylesheet" href="/css/theme-pastel.css" />
+
+        <style>
+            /* ===== Riêng cho trang Ma trận đề ===== */
+            .mx-demo-banner {
+                display: flex;
+                gap: 0.75rem;
+                align-items: flex-start;
+                padding: 0.85rem 1.1rem;
+                margin-bottom: 1.25rem;
+                border: 1px dashed #fdba74;
+                border-radius: 14px;
+                background: #fff7ed;
+                color: #9a3412;
+                font-size: 0.9rem;
+            }
+            .mx-demo-banner i {
+                font-size: 1.1rem;
+                margin-top: 0.1rem;
+            }
+
+            #pageMessage {
+                border-radius: 12px;
+                font-size: 0.92rem;
+            }
+
+            /* Nhãn trạng thái và phân bố trong danh sách */
+            .mx-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.3rem 0.75rem;
+                border-radius: 999px;
+                font-size: 0.78rem;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+            .mx-badge::before {
+                content: "";
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+            .mx-badge.st-ready {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .mx-badge.st-draft {
+                background: #fef3c7;
+                color: #92400e;
+            }
+            .mx-badge.st-archived {
+                background: #e2e8f0;
+                color: #475569;
+            }
+            .mx-name {
+                font-weight: 700;
+                color: #0f172a;
+            }
+            .mx-sub {
+                display: block;
+                font-size: 0.8rem;
+                color: #64748b;
+            }
+            .mx-code {
+                display: inline-block;
+                padding: 0.15rem 0.55rem;
+                border-radius: 8px;
+                background: #ede9fe;
+                color: #5b21b6;
+                font-size: 0.78rem;
+                font-weight: 700;
+            }
+            .mx-dist {
+                display: inline-flex;
+                gap: 0.3rem;
+                flex-wrap: wrap;
+            }
+            .mx-chip {
+                padding: 0.15rem 0.55rem;
+                border-radius: 8px;
+                font-size: 0.76rem;
+                font-weight: 700;
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+            }
+            .mx-chip.lv-DE {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .mx-chip.lv-TRUNG_BINH {
+                background: #ffedd5;
+                color: #9a3412;
+            }
+            .mx-chip.lv-KHO {
+                background: #ffe4e6;
+                color: #9f1239;
+            }
+            .mx-icon-btn {
+                display: inline-grid;
+                place-items: center;
+                width: 34px;
+                height: 34px;
+                margin-left: 0.25rem;
+                border: 1px solid #e6e1f5;
+                border-radius: 10px;
+                background: #fff;
+                color: #64748b;
+            }
+            .mx-icon-btn.is-danger:hover {
+                background: #fff1f2 !important;
+                border-color: #fecdd3 !important;
+                color: #be123c !important;
+            }
+
+            /* Khung soạn ma trận */
+            #matrixEditor {
+                scroll-margin-top: 90px;
+            }
+            .mx-editor-body {
+                padding: 1.25rem 1.5rem 1.5rem;
+            }
+            .mx-editor-body .form-label {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #334155;
+            }
+            .mx-editor-body .form-control,
+            .mx-editor-body .form-select {
+                border-color: #e2ddf3;
+                border-radius: 10px;
+                padding-top: 0.55rem;
+                padding-bottom: 0.55rem;
+                font-size: 0.92rem;
+            }
+            .mx-step {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                margin: 1.5rem 0 0.9rem;
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: #0f172a;
+            }
+            .mx-step:first-child {
+                margin-top: 0;
+            }
+            .mx-step span {
+                display: inline-grid;
+                place-items: center;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #c7d2fe, #fbcfe8);
+                color: #4c1d95;
+                font-size: 0.8rem;
+            }
+            .mx-step::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: #ece8f8;
+            }
+
+            /* Thanh tổng hợp */
+            .mx-summary {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(
+                        0,
+                        1.4fr
+                    );
+                gap: 0.9rem;
+                padding: 1rem 1.1rem;
+                margin-bottom: 1rem;
+                border: 1px solid #ece5fc;
+                border-radius: 16px;
+                background: linear-gradient(135deg, #f8f6ff, #fdf5fb);
+            }
+            .mx-sum-item .lbl {
+                font-size: 0.78rem;
+                font-weight: 600;
+                color: #64748b;
+            }
+            .mx-sum-item .val {
+                font-size: 1.6rem;
+                font-weight: 800;
+                line-height: 1.2;
+                color: #4c1d95;
+                font-variant-numeric: tabular-nums;
+            }
+            .mx-sum-item .val small {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #7c6ba8;
+            }
+            .mx-sum-state {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 0.45rem;
+            }
+            .mx-progress {
+                height: 10px;
+                border-radius: 999px;
+                background: #ebe5fb;
+                overflow: hidden;
+            }
+            .mx-progress > div {
+                height: 100%;
+                width: 0;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #a5b4fc, #f0abfc);
+                transition:
+                    width 0.35s ease,
+                    background 0.2s ease;
+            }
+            .mx-progress.is-ok > div {
+                background: linear-gradient(90deg, #6ee7b7, #5eead4);
+            }
+            .mx-progress.is-over > div {
+                background: linear-gradient(90deg, #fda4af, #fb7185);
+            }
+            .mx-state-text {
+                font-size: 0.85rem;
+                font-weight: 700;
+            }
+            .mx-state-text.is-ok {
+                color: #047857;
+            }
+            .mx-state-text.is-warn {
+                color: #b45309;
+            }
+            .mx-state-text.is-bad {
+                color: #be123c;
+            }
+
+            /* Bảng ma trận */
+            .mx-grid-wrap {
+                border: 1px solid #ece8f8;
+                border-radius: 16px;
+                overflow: auto;
+                background: #fff;
+            }
+            .mx-table {
+                width: 100%;
+                min-width: 760px;
+                border-collapse: separate;
+                border-spacing: 0;
+            }
+            .mx-table th,
+            .mx-table td {
+                padding: 0.8rem 0.9rem;
+                border-bottom: 1px solid #f1eefa;
+                text-align: center;
+                vertical-align: middle;
+            }
+            .mx-table thead th {
+                font-size: 0.78rem;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                white-space: nowrap;
+                background: #f7f4ff;
+                color: #5b4b8a;
+            }
+            .mx-table thead th.lv-DE {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .mx-table thead th.lv-TRUNG_BINH {
+                background: #ffedd5;
+                color: #9a3412;
+            }
+            .mx-table thead th.lv-KHO {
+                background: #ffe4e6;
+                color: #9f1239;
+            }
+            .mx-table thead th.col-total,
+            .mx-table td.row-total {
+                background: #f3eefe;
+                color: #5b21b6;
+            }
+            .mx-table th[scope="row"],
+            .mx-table thead th:first-child,
+            .mx-table tfoot th {
+                position: sticky;
+                left: 0;
+                z-index: 1;
+                text-align: left;
+                min-width: 260px;
+                max-width: 360px;
+            }
+            .mx-table th[scope="row"] {
+                background: #fff;
+                font-weight: 400;
+            }
+            .mx-table tbody tr:hover th[scope="row"],
+            .mx-table tbody tr:hover td:not(.row-total) {
+                background: #fcfaff;
+            }
+            .mx-row-title {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-weight: 700;
+                color: #0f172a;
+                font-size: 0.92rem;
+            }
+            .mx-row-sub {
+                margin-top: 0.25rem;
+                font-size: 0.8rem;
+                color: #64748b;
+                line-height: 1.4;
+            }
+            .mx-row-sub b {
+                color: #6d28d9;
+                font-weight: 700;
+            }
+            .mx-cell {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.35rem;
+            }
+            .mx-cell input {
+                width: 78px;
+                padding: 0.45rem 0.4rem;
+                border: 1.5px solid #e2ddf3;
+                border-radius: 12px;
+                background: #fff;
+                text-align: center;
+                font-size: 1.05rem;
+                font-weight: 700;
+                color: #0f172a;
+                font-variant-numeric: tabular-nums;
+                transition:
+                    border-color 0.15s ease,
+                    box-shadow 0.15s ease,
+                    background 0.15s ease,
+                    transform 0.15s ease;
+            }
+            .mx-cell input:focus {
+                outline: 0;
+                border-color: #a78bfa;
+                box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.22);
+                transform: scale(1.05);
+            }
+            .mx-avail {
+                padding: 0.1rem 0.5rem;
+                border-radius: 999px;
+                background: #f1f5f9;
+                color: #64748b;
+                font-size: 0.72rem;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+            td.is-ok .mx-cell input {
+                border-color: #6ee7b7;
+                background: #f0fdf9;
+            }
+            td.is-ok .mx-avail {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            td.is-lack .mx-cell input {
+                border-color: #fb7185;
+                background: #fff1f2;
+                color: #9f1239;
+            }
+            td.is-lack .mx-avail {
+                background: #ffe4e6;
+                color: #9f1239;
+            }
+            .mx-table td.row-total,
+            .mx-table tfoot td {
+                font-size: 1.05rem;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+            }
+            .mx-table tfoot th,
+            .mx-table tfoot td {
+                background: #f7f4ff;
+                color: #4c1d95;
+                border-bottom: 0;
+                border-top: 1px solid #e9e2fb;
+            }
+            .mx-table tfoot tr.mx-ratio th,
+            .mx-table tfoot tr.mx-ratio td {
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: #7c6ba8;
+                border-top: 0;
+                padding-top: 0;
+            }
+            .mx-table tfoot td.grand {
+                background: linear-gradient(135deg, #ddd6fe, #fbcfe8);
+            }
+            .mx-empty {
+                padding: 2.5rem 1rem;
+                text-align: center;
+                color: #64748b;
+            }
+            .mx-empty i {
+                display: block;
+                font-size: 2rem;
+                color: #c4b5fd;
+                margin-bottom: 0.5rem;
+            }
+
+            /* Hộp thoại xem chi tiết */
+            .mx-facts {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 0.75rem;
+                margin-bottom: 1.1rem;
+            }
+            .mx-facts > div {
+                padding: 0.75rem 0.9rem;
+                border: 1px solid #ece5fc;
+                border-radius: 14px;
+                background: linear-gradient(135deg, #f8f6ff, #fdf5fb);
+            }
+            .mx-facts span:first-child {
+                display: block;
+                font-size: 0.76rem;
+                font-weight: 600;
+                color: #64748b;
+            }
+            .mx-facts strong {
+                font-size: 1.05rem;
+                color: #4c1d95;
+                font-variant-numeric: tabular-nums;
+            }
+            .mx-dhead {
+                font-weight: 700;
+                color: #0f172a;
+                margin-bottom: 0.6rem;
+            }
+            .mx-need {
+                font-size: 1.15rem;
+                font-weight: 800;
+                color: #0f172a;
+                font-variant-numeric: tabular-nums;
+            }
+            td.is-lack .mx-need {
+                color: #9f1239;
+            }
+            .mx-dcell {
+                border: 1px solid #ece8f8;
+                border-radius: 12px;
+                background: #fff;
+                margin-bottom: 0.5rem;
+                overflow: hidden;
+            }
+            .mx-dcell.is-lack {
+                border-color: #fecdd3;
+            }
+            .mx-dcell summary {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0.7rem 0.9rem;
+                cursor: pointer;
+                list-style: none;
+                font-size: 0.9rem;
+                transition: background 0.15s ease;
+            }
+            .mx-dcell summary::-webkit-details-marker {
+                display: none;
+            }
+            .mx-dcell summary::after {
+                content: "\F282";
+                font-family: "bootstrap-icons";
+                color: #a78bfa;
+                transition: transform 0.2s ease;
+            }
+            .mx-dcell[open] summary::after {
+                transform: rotate(180deg);
+            }
+            .mx-dcell summary:hover,
+            .mx-dcell[open] summary {
+                background: #faf7ff;
+            }
+            .mx-dname {
+                font-weight: 700;
+                color: #0f172a;
+            }
+            .mx-dcount {
+                margin-left: auto;
+                font-size: 0.82rem;
+                font-weight: 700;
+                color: #047857;
+            }
+            .mx-dcell.is-lack .mx-dcount {
+                color: #be123c;
+            }
+            .mx-qlist {
+                margin: 0;
+                padding: 0.4rem 0.9rem 0.8rem 2.4rem;
+                border-top: 1px solid #f1eefa;
+            }
+            .mx-qlist li {
+                padding: 0.45rem 0;
+                font-size: 0.9rem;
+                border-bottom: 1px dashed #f1eefa;
+            }
+            .mx-qlist li:last-child {
+                border-bottom: 0;
+            }
+            .mx-qtext {
+                margin: 0 0.4rem;
+                color: #1e293b;
+            }
+            .mx-qused {
+                font-size: 0.76rem;
+                color: #64748b;
+                white-space: nowrap;
+            }
+            .mx-qempty {
+                padding: 0.8rem 0.9rem;
+                font-size: 0.88rem;
+                color: #64748b;
+            }
+            .mx-chip.mx-exam {
+                background: #e0e7ff;
+                color: #3730a3;
+            }
+
+            /* Kết quả kiểm tra */
+            .mx-check {
+                margin-top: 1rem;
+                padding: 1rem 1.1rem;
+                border-radius: 14px;
+                font-size: 0.9rem;
+                animation: u-rise 0.3s ease backwards;
+            }
+            .mx-check.is-ok {
+                border: 1px solid #a7f3d0;
+                background: #ecfdf5;
+                color: #065f46;
+            }
+            .mx-check.is-bad {
+                border: 1px solid #fecdd3;
+                background: #fff1f2;
+                color: #9f1239;
+            }
+            .mx-check ul {
+                margin: 0.5rem 0 0;
+                padding-left: 1.2rem;
+            }
+            .mx-actions {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 0.6rem;
+                margin-top: 1.25rem;
+                padding-top: 1.1rem;
+                border-top: 1px dashed #e6e1f5;
+            }
+            .mx-btn {
+                border: 1px solid #e2ddf3;
+                border-radius: 12px;
+                background: #fff;
+                padding: 0.6rem 1.1rem;
+                font-weight: 600;
+                font-size: 0.92rem;
+                color: #475569;
+                transition:
+                    transform 0.15s ease,
+                    background 0.15s ease,
+                    border-color 0.15s ease,
+                    color 0.15s ease;
+            }
+            .mx-btn:hover {
+                transform: translateY(-1px);
+                background: #f5f0ff;
+                border-color: #c4b5fd;
+                color: #6d28d9;
+            }
+            .mx-btn.is-check {
+                background: #ecfdf5;
+                border-color: #a7f3d0;
+                color: #047857;
+            }
+            .mx-btn.is-check:hover {
+                background: #d1fae5;
+                border-color: #6ee7b7;
+                color: #065f46;
+            }
+
+            @media (max-width: 991.98px) {
+                .mx-facts {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+                .mx-summary {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+                .mx-sum-state {
+                    grid-column: 1 / -1;
+                }
+            }
+            @media (max-width: 575.98px) {
+                .mx-editor-body {
+                    padding: 1rem;
+                }
+                .mx-table th[scope="row"],
+                .mx-table thead th:first-child,
+                .mx-table tfoot th {
+                    min-width: 180px;
+                }
+            }
+            .mx-readonly-note {
+                display: flex;
+                gap: 0.75rem;
+                align-items: flex-start;
+                padding: 0.85rem 1rem;
+                margin-bottom: 1.25rem;
+                border-radius: 14px;
+                background: #eefaf7;
+                border: 1px solid #c6ece2;
+                color: #24564b;
+                font-size: 0.92rem;
+            }
+            .mx-readonly-note i {
+                margin-top: 2px;
+            }
+            .mx-readonly-note a {
+                font-weight: 600;
+            }
+            .mx-icon-btn.is-go {
+                text-decoration: none;
+            }
+        </style>
+        <link rel="stylesheet" href="/css/lms.css?v=12" />
+        <link rel="stylesheet" href="/css/theme-ngoc.css?v=5" />
+        <link rel="stylesheet" href="/css/theme-gon.css?v=8" />
+        <link rel="stylesheet" href="/css/quizmatrix.css?v=14" />
+        <style>
+            /* Tab: ma trận của khoa / ma trận giữa kỳ tự lập */
+            .mx-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 18px; border-radius: 14px; background: #fff; border: 1px solid var(--qm-line, #dbe7e4); }
+            .mx-tabs button { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 9px 16px; border-radius: 10px; font-weight: 600; color: #4a625e; }
+            .mx-tabs button .mx-tab-count { min-width: 22px; padding: 1px 7px; border-radius: 99px; background: #eef3f2; font-size: 12px; }
+            .mx-tabs button.is-active { background: var(--qm-teal, #0f766e); color: #fff; }
+            .mx-tabs button.is-active .mx-tab-count { background: rgba(255, 255, 255, 0.22); }
+            .mx-icon-btn.is-danger { color: #b42318; }
+            .mx-icon-btn.is-danger:hover { background: #fdecea; }
+            .mx-used { font-size: 12.5px; color: var(--qm-muted, #5b6f6b); }
+            .mx-tabs button .mx-tab-new { padding: 1px 8px; border-radius: 99px; background: #ff7a59; color: #fff; font-size: 11.5px; font-weight: 700; }
+            /* Ma trận mới (tạo trong 7 ngày): nhãn "Mới" + vạch màu đầu dòng; vừa lưu thì nháy sáng */
+            .qm-new { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700;
+                letter-spacing: 0.02em; vertical-align: 2px; background: #ff7a59; color: #fff; }
+            tr.is-new > td:first-child { box-shadow: inset 4px 0 0 #ff7a59; }
+            tr.is-new > td { background: #fff8f4; }
+            tr.is-just > td { animation: qmJust 2.4s ease; }
+            @keyframes qmJust { 0%, 35% { background: #ffe2d6; } 100% { background: #fff8f4; } }
+            /* Bảng tích chương của ma trận giữa kỳ */
+            .mx-build-table { width: 100%; border-collapse: collapse; }
+            .mx-build-table th { font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--qm-muted, #5b6f6b); padding: 8px; border-bottom: 1px solid var(--qm-line, #dbe7e4); }
+            .mx-build-table td { padding: 8px; border-bottom: 1px solid #eef3f2; vertical-align: middle; }
+            .mx-build-table .num { width: 96px; text-align: right; }
+            .mx-build-table input[type="number"] { width: 76px; margin-left: auto; text-align: right; }
+            .mx-build-table tr.is-off td:not(:first-child) { opacity: 0.45; }
+            .mx-build-table tfoot td { font-weight: 700; border-bottom: 0; }
+            .mx-build-table label { cursor: pointer; margin: 0; }
+            .mx-build-table small { display: block; color: var(--qm-muted, #5b6f6b); }
+        </style>
+    </head>
+    <body data-layout="lms">
+        <div class="app-shell">
+            <div id="sidebar-container"></div>
+            <main class="main-area">
+                <div id="header-container"></div>
+                <div
+                    class="page-content container-fluid px-3 px-lg-4 py-4 catalog-page"
+                >
+                    <div class="catalog-heading">
+                        <div>
+                            <h1>Ma trận đề</h1>
+                        </div>
+                    </div>
+
+
+                    <div class="mx-tabs" id="matrixTabs" role="tablist" aria-label="Loại ma trận">
+                        <button type="button" role="tab" class="is-active" data-tab="KHOA" aria-selected="true">
+                            <i class="bi bi-mortarboard"></i> Ma trận của khoa <span class="mx-tab-count" id="tabCountKhoa">0</span>
+                        </button>
+                        <button type="button" role="tab" data-tab="MINE" aria-selected="false">
+                            <i class="bi bi-ui-checks-grid"></i> Ma trận giữa kỳ của tôi <span class="mx-tab-count" id="tabCountMine">0</span>
+                        </button>
+                    </div>
+                    <div
+                        class="mx-demo-banner d-none"
+                        id="demoBanner"
+                        role="status"
+                    >
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <div>
+                            <strong>Không tải được dữ liệu ma trận.</strong>
+                            Hãy kiểm tra server và kết nối MySQL rồi tải lại
+                            trang.
+                            <div class="mt-1" id="demoReason"></div>
+                        </div>
+                    </div>
+
+                    <section class="catalog-stats">
+                        <article class="catalog-stat stat-purple">
+                            <span class="catalog-stat-icon"
+                                ><i class="bi bi-grid-3x3-gap"></i></span
+                            ><span class="catalog-stat-label">Tổng ma trận</span
+                            ><strong id="statTotal">—</strong
+                            ><small>Ma trận được giao</small>
+                        </article>
+                        <article class="catalog-stat stat-green">
+                            <span class="catalog-stat-icon"
+                                ><i class="bi bi-check-circle"></i></span
+                            ><span class="catalog-stat-label" id="statReadyLabel">Đang áp dụng</span
+                            ><strong id="statReady">—</strong
+                            ><small>Dùng được để sinh đề</small>
+                        </article>
+                        <article class="catalog-stat stat-amber">
+                            <span class="catalog-stat-icon"
+                                ><i class="bi bi-archive"></i></span
+                            ><span class="catalog-stat-label" id="statDraftLabel">Đã lưu trữ</span
+                            ><strong id="statDraft">—</strong
+                            ><small id="statDraftNote">Chỉ xem lại đề cũ</small>
+                        </article>
+                        <article class="catalog-stat stat-blue">
+                            <span class="catalog-stat-icon"
+                                ><i class="bi bi-journal-bookmark"></i></span
+                            ><span class="catalog-stat-label">Học phần</span
+                            ><strong id="statCourses">—</strong
+                            ><small>Đã có ma trận</small>
+                        </article>
+                    </section>
+
+                    <div
+                        id="pageMessage"
+                        class="alert d-none"
+                        role="alert"
+                    ></div>
+
+                    <!-- DANH SÁCH MA TRẬN -->
+                    <section class="catalog-panel">
+                        <div class="catalog-panel-heading">
+                            <div class="catalog-title-group">
+                                <span class="catalog-heading-icon purple-icon"
+                                    ><i class="bi bi-list-ul"></i
+                                ></span>
+                                <div>
+                                    <h2 id="listTitle">Ma trận thi kết thúc học phần</h2>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="result-count d-none" id="matrixResultCount" aria-hidden="true"></span>
+                                <button type="button" class="btn btn-primary catalog-primary btn-sm d-none" id="mineNew">
+                                    <i class="bi bi-plus-lg"></i> Thiết lập ma trận mới
+                                </button>
+                            </div>
+                        </div>
+                        <div class="catalog-toolbar">
+                            <div class="catalog-search">
+                                <i class="bi bi-search"></i
+                                ><input
+                                    id="matrixKeyword"
+                                    type="search"
+                                    placeholder="Tìm theo tên ma trận hoặc học phần..."
+                                    aria-label="Tìm ma trận"
+                                />
+                            </div>
+                            <select
+                                class="form-select catalog-filter"
+                                id="matrixCourseFilter"
+                                aria-label="Lọc theo học phần"
+                            >
+                                <option value="">Tất cả học phần</option>
+                            </select>
+                            <select
+                                class="form-select catalog-filter"
+                                id="matrixStatusFilter"
+                                aria-label="Lọc theo trạng thái"
+                            >
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="DANG_SU_DUNG">Đang áp dụng</option>
+                                <option value="DA_LUU_TRU">Đã lưu trữ</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive catalog-table-wrap">
+                            <table
+                                class="table catalog-table align-middle mb-0"
+                            >
+                                <thead>
+                                    <tr>
+                                        <th>TÊN MA TRẬN</th>
+                                        <th>HỌC PHẦN</th>
+                                        <th>SỐ CÂU</th>
+                                        <th>THỜI GIAN</th>
+                                        <th>PHÂN BỐ MỨC ĐỘ</th>
+                                        <th>TRẠNG THÁI</th>
+                                        <th class="text-end">THAO TÁC</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="matrixTableBody">
+                                    <tr>
+                                        <td
+                                            colspan="7"
+                                            class="table-placeholder"
+                                        >
+                                            Đang tải dữ liệu...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="catalog-table-footer">
+                            <span id="matrixTableSummary"
+                                >Đang tải danh sách</span
+                            ><button
+                                class="btn btn-light btn-sm"
+                                id="refreshMatrix"
+                            >
+                                <i class="bi bi-arrow-clockwise"></i> Làm mới
+                            </button>
+                        </div>
+                    </section>
+
+                </div>
+                <div id="footer-container"></div>
+            </main>
+        </div>
+
+        <!-- Modal xem chi tiết ma trận -->
+        <div
+            class="modal fade"
+            id="detailModal"
+            tabindex="-1"
+            aria-labelledby="detailTitle"
+            aria-hidden="true"
+        >
+            <div
+                class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"
+            >
+                <div class="modal-content catalog-modal">
+                    <div class="modal-header">
+                        <div>
+                            <span class="eyebrow">CHI TIẾT MA TRẬN</span>
+                            <h5 class="modal-title" id="detailTitle">
+                                Chi tiết ma trận
+                            </h5>
+                            <p
+                                class="mb-0 text-secondary small"
+                                id="detailSub"
+                            ></p>
+                        </div>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Đóng"
+                        ></button>
+                    </div>
+                    <div class="modal-body" id="detailBody"></div>
+                    <div class="modal-footer">
+                        <a
+                            class="btn btn-light me-auto"
+                            id="detailExport"
+                            href="#"
+                            ><i class="bi bi-file-earmark-excel"></i> Tải file
+                            ma trận</a
+                        >
+                        <a
+                            class="btn btn-primary catalog-primary"
+                            id="detailGenerate"
+                            href="/sinhde.html"
+                            ><i class="bi bi-magic"></i> Sinh đề thi từ ma trận
+                            này</a
+                        >
+                        <button
+                            type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal"
+                        >
+                            Đóng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/layout.js?v=14"></script>
+        <!-- Modal thiết lập / sửa ma trận giữa kỳ -->
+        <div class="modal fade" id="mineModal" tabindex="-1" aria-labelledby="mineTitle" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content catalog-modal">
+                    <div class="modal-header">
+                        <div>
+                            <span class="eyebrow">MA TRẬN GIỮA KỲ</span>
+                            <h5 class="modal-title" id="mineTitle">Thiết lập ma trận mới</h5>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label" for="mineCourse">Học phần</label>
+                                <select class="form-select" id="mineCourse"></select>
+                            </div>
+                            <div class="col-12 col-md-8">
+                                <label class="form-label" for="mineName">Tên ma trận</label>
+                                <input class="form-control" id="mineName" maxlength="255" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label" for="mineMinutes">Thời gian (phút)</label>
+                                <input class="form-control" id="mineMinutes" type="number" min="5" max="300" step="5" value="45" />
+                            </div>
+                        </div>
+                        <p class="text-secondary small mt-3 mb-2">Tích các chương thi giữa kỳ, nhập số câu Dễ / Trung bình / Khó của từng chương.</p>
+                        <div class="table-responsive">
+                            <table class="mx-build-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 36px"><input class="form-check-input" type="checkbox" id="mineAll" aria-label="Chọn tất cả chương" /></th>
+                                        <th>Chương</th>
+                                        <th class="num">Dễ</th>
+                                        <th class="num">TB</th>
+                                        <th class="num">Khó</th>
+                                        <th class="num">Tổng</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mineRows"></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td></td>
+                                        <td>Tổng cộng</td>
+                                        <td class="num" id="mineSumDE">0</td>
+                                        <td class="num" id="mineSumTRUNG_BINH">0</td>
+                                        <td class="num" id="mineSumKHO">0</td>
+                                        <td class="num" id="mineSum">0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div class="alert alert-danger d-none mt-3 mb-0" id="mineError"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Huỷ</button>
+                        <button type="button" class="btn btn-primary catalog-primary" id="mineSave"><i class="bi bi-check2"></i> Lưu ma trận</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="/js/matrande.js?v=15"></script>
+    </body>
+</html>

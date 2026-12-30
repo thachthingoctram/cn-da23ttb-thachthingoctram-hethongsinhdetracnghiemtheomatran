@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Đề đã duyệt | QuizMatrix</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/catalog.css" />
+        <link rel="stylesheet" href="/css/theme-pastel.css" />
+
+        <style>
+            /* ===== Riêng cho trang Quản lý đề thi ===== */
+            .dt-banner {
+                display: flex;
+                gap: 0.75rem;
+                align-items: flex-start;
+                padding: 0.85rem 1.1rem;
+                margin-bottom: 1.25rem;
+                border: 1px dashed #fda4af;
+                border-radius: 14px;
+                background: #fff1f2;
+                color: #9f1239;
+                font-size: 0.9rem;
+            }
+            #pageMessage {
+                border-radius: 12px;
+                font-size: 0.92rem;
+            }
+            .dt-name {
+                font-weight: 700;
+                color: #0f172a;
+            }
+            .dt-kind {
+                display: inline-block;
+                margin-left: 6px;
+                padding: 1px 8px;
+                border-radius: 999px;
+                font-size: 11.5px;
+                font-weight: 600;
+                vertical-align: 2px;
+                background: #e7f4f1;
+                color: #0b4f49;
+            }
+            .dt-kind.is-mid {
+                background: #fff3d6;
+                color: #7a5200;
+            }
+            .dt-sub {
+                display: block;
+                margin-top: 0.15rem;
+                font-size: 0.78rem;
+                color: #64748b;
+            }
+            .dt-code {
+                display: inline-block;
+                padding: 0.15rem 0.55rem;
+                border-radius: 8px;
+                background: #e0e7ff;
+                color: #3730a3;
+                font-size: 0.78rem;
+                font-weight: 700;
+            }
+            .dt-code.alt {
+                background: #ede9fe;
+                color: #5b21b6;
+            }
+            .dt-dist {
+                display: flex;
+                gap: 0.3rem;
+                flex-wrap: wrap;
+                margin-top: 0.3rem;
+            }
+            .dt-chip {
+                padding: 0.12rem 0.5rem;
+                border-radius: 8px;
+                font-size: 0.74rem;
+                font-weight: 700;
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+            }
+            .dt-chip.lv-DE {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .dt-chip.lv-TRUNG_BINH {
+                background: #ffedd5;
+                color: #9a3412;
+            }
+            .dt-chip.lv-KHO {
+                background: #ffe4e6;
+                color: #9f1239;
+            }
+            .dt-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.3rem 0.75rem;
+                border-radius: 999px;
+                font-size: 0.78rem;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+            .dt-badge::before {
+                content: "";
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+            .dt-badge.st-ready {
+                background: #e0e7ff;
+                color: #3730a3;
+            }
+            .dt-badge.st-approved {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .dt-badge.st-draft {
+                background: #fef3c7;
+                color: #92400e;
+            }
+            .dt-badge.st-archived {
+                background: #e2e8f0;
+                color: #475569;
+            }
+            .dt-icon-btn {
+                display: inline-grid;
+                place-items: center;
+                width: 34px;
+                height: 34px;
+                margin-left: 0.25rem;
+                border: 1px solid #e6e1f5;
+                border-radius: 10px;
+                background: #fff;
+                color: #64748b;
+                transition:
+                    background 0.15s ease,
+                    border-color 0.15s ease,
+                    color 0.15s ease;
+            }
+            .dt-icon-btn:hover {
+                background: #f5f0ff;
+                border-color: #c4b5fd;
+                color: #6d28d9;
+            }
+            .dt-icon-btn.is-ok:hover {
+                background: #ecfdf5;
+                border-color: #a7f3d0;
+                color: #047857;
+            }
+            .dt-icon-btn.is-danger:hover {
+                background: #fff1f2;
+                border-color: #fecdd3;
+                color: #be123c;
+            }
+            .dt-empty {
+                padding: 2.5rem 1rem;
+                text-align: center;
+                color: #64748b;
+            }
+            .dt-empty i {
+                display: block;
+                font-size: 2rem;
+                color: #c4b5fd;
+                margin-bottom: 0.5rem;
+            }
+
+            /* Hộp thoại chi tiết */
+            .dt-facts {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 0.75rem;
+                margin-bottom: 1.1rem;
+            }
+            .dt-facts > div {
+                padding: 0.75rem 0.9rem;
+                border: 1px solid #ece5fc;
+                border-radius: 14px;
+                background: linear-gradient(135deg, #f8f6ff, #fdf5fb);
+            }
+            .dt-facts span:first-child {
+                display: block;
+                font-size: 0.76rem;
+                font-weight: 600;
+                color: #64748b;
+            }
+            .dt-facts strong {
+                font-size: 1.05rem;
+                color: #4c1d95;
+                font-variant-numeric: tabular-nums;
+            }
+            .dt-qlist {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+            .dt-q {
+                padding: 0.9rem 1rem;
+                margin-bottom: 0.6rem;
+                border: 1px solid #ece8f8;
+                border-radius: 14px;
+                background: #fff;
+            }
+            .dt-q-head {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.45rem;
+                margin-bottom: 0.45rem;
+            }
+            .dt-q-no {
+                font-weight: 800;
+                color: #4c1d95;
+            }
+            .dt-q-meta {
+                font-size: 0.78rem;
+                color: #64748b;
+            }
+            .dt-q-text {
+                color: #0f172a;
+                font-size: 0.95rem;
+                line-height: 1.55;
+                white-space: pre-wrap;
+            }
+            .dt-opts {
+                margin: 0.5rem 0 0;
+                padding: 0;
+                list-style: none;
+                font-size: 0.92rem;
+                color: #1e293b;
+            }
+            .dt-opts li {
+                padding: 0.3rem 0.6rem;
+                border-radius: 8px;
+            }
+            .dt-opts li.is-correct {
+                background: #ecfdf5;
+                color: #065f46;
+                font-weight: 600;
+            }
+            .dt-match {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+            .dt-tf {
+                margin-left: 0.4rem;
+                padding: 0.05rem 0.5rem;
+                border-radius: 999px;
+                font-size: 0.76rem;
+                font-weight: 700;
+            }
+            .dt-tf.is-true {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .dt-tf.is-false {
+                background: #ffe4e6;
+                color: #9f1239;
+            }
+            .dt-key {
+                margin-top: 0.5rem;
+                padding: 0.4rem 0.7rem;
+                border-radius: 8px;
+                background: #ecfdf5;
+                color: #065f46;
+                font-size: 0.88rem;
+                font-weight: 600;
+            }
+            .dt-foot {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem;
+                width: 100%;
+            }
+            .dt-foot .spacer {
+                flex: 1;
+            }
+            .dt-foot .btn {
+                border-radius: 10px;
+                font-weight: 600;
+            }
+            #confirmOkBtn {
+                border-radius: 10px;
+                font-weight: 600;
+            }
+
+            @media (max-width: 991.98px) {
+                .dt-facts {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+            @media (max-width: 575.98px) {
+                .dt-match {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ===== Bản in: chỉ in vùng #printArea ===== */
+            #printArea {
+                display: none;
+            }
+            /* Hộp thoại (tự đủ kiểu ở trang này, không phụ thuộc bản layout.js trong bộ nhớ đệm) */
+            .qm-dlg { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px; background: rgba(15, 40, 36, 0.4); }
+            .qm-dlg-card { width: min(440px, 100%); padding: 22px 22px 18px; border-radius: 16px; background: #fff; box-shadow: 0 18px 50px rgba(15, 40, 36, 0.28); text-align: center; }
+            .qm-dlg-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #e3f3ef; color: #0f766e; font-size: 20px; margin-bottom: 10px; }
+            .qm-dlg-card h6 { font-size: 17px; font-weight: 700; margin: 0 0 14px; color: #12312d; }
+            .qm-dlg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
+            .qm-dlg-actions button { min-height: 40px; padding: 0 16px; border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid #d6e6e2; background: #fff; color: #2b4a46; }
+            .qm-dlg-actions button:hover { background: #e3f3ef; }
+            .qm-dlg-actions .qm-ok { background: #0f766e; border-color: #0f766e; color: #fff; }
+            .qm-dlg-actions .qm-ok:hover { background: #0b5f58; }
+            @media print { .qm-dlg { display: none !important; } }
+            /* Hộp chọn "Đề thi số" / tài liệu trước khi in */
+            .pr-opt .pr-opt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid #dbe7e4; border-radius: 12px; text-align: left; font-weight: 600; color: #12312d; }
+            .pr-opt input[type="number"] { width: 90px; padding: 6px 10px; border: 1px solid #c9dcd7; border-radius: 8px; text-align: center; font-weight: 700; }
+            .pr-opt fieldset.pr-opt-row { flex-wrap: wrap; }
+            .pr-opt legend { float: left; width: auto; margin: 0; font-size: inherit; font-weight: 600; }
+            .pr-opt fieldset label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; }
+            .pr-opt input[type="radio"] { accent-color: #0f766e; width: 16px; height: 16px; }
+            @media print {
+                @page {
+                    size: A4;
+                    margin: 15mm 15mm 16mm 20mm;
+                }
+                /* Hộp thoại đang mở khóa cuộn trang; bỏ khóa để đề dài in đủ các trang */
+                html,
+                body {
+                    background: #fff !important;
+                    overflow: visible !important;
+                    height: auto !important;
+                    padding: 0 !important;
+                }
+                body > *:not(#printArea) {
+                    display: none !important;
+                }
+                #printArea {
+                    display: block;
+                    font-family: "Times New Roman", Times, serif;
+                    font-size: 13pt;
+                    line-height: 1.45;
+                    color: #000;
+                }
+                .pr-head {
+                    text-align: center;
+                    padding-bottom: 8pt;
+                    margin-bottom: 10pt;
+                    border-bottom: 1px solid #000;
+                }
+                .pr-title {
+                    font-size: 16pt;
+                    font-weight: 700;
+                }
+                .pr-name {
+                    font-size: 13pt;
+                    font-weight: 700;
+                    margin-top: 2pt;
+                }
+                .pr-course {
+                    font-weight: 700;
+                    margin-top: 2pt;
+                }
+                .pr-meta {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 12pt;
+                    margin-top: 6pt;
+                }
+                .pr-student {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 12pt;
+                    margin-bottom: 12pt;
+                }
+                .pr-list {
+                    margin: 0;
+                    padding: 0;
+                    list-style: none;
+                }
+                .pr-list > li {
+                    margin-bottom: 9pt;
+                    break-inside: avoid;
+                }
+                .pr-q {
+                    white-space: pre-wrap;
+                }
+                #printArea .dt-opts {
+                    margin: 3pt 0 0 14pt;
+                    padding: 0;
+                    list-style: none;
+                    font-size: 13pt;
+                    color: #000;
+                }
+                #printArea .dt-opts li {
+                    padding: 1pt 0;
+                }
+                #printArea .dt-match {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 12pt;
+                }
+                .pr-end {
+                    margin-top: 14pt;
+                    text-align: center;
+                    font-weight: 700;
+                }
+                /* Đầu đề theo mẫu ĐGMH_BM 6 */
+                .bm-form {
+                    text-align: right;
+                    font-style: italic;
+                    font-size: 11pt;
+                    margin-bottom: 4pt;
+                }
+                .bm-head {
+                    width: 99.6%;
+                    border-collapse: collapse;
+                    font-size: 12pt;
+                    line-height: 1.5;
+                    margin-bottom: 8pt;
+                }
+                .bm-head { table-layout: fixed; }
+                .bm-head td {
+                    border: 1px solid #000;
+                    padding: 3pt 6pt;
+                    vertical-align: top;
+                    overflow-wrap: anywhere;
+                }
+                .bm-head .bm-left { width: 52%; }
+                .bm-head .bm-small { font-size: 11pt; }
+                .bm-center { text-align: center; }
+                .bm-head td.bm-mid { vertical-align: middle; }
+                .bm-score { width: 92%; margin-left: auto; margin-right: auto; }
+                .bm-title {
+                    text-align: center;
+                    margin: 10pt 0 4pt;
+                }
+                .bm-section {
+                    font-weight: 700;
+                    margin: 6pt 0 8pt;
+                }
+                .bm-note { margin-top: 12pt; }
+                .bm-end {
+                    text-align: center;
+                    margin-top: 4pt;
+                }
+                .bm-end div:first-child { font-weight: 700; }
+                .bm-notes { margin: 2pt 0 0 28pt; padding: 0; }
+                .bm-code { margin: 8pt 0 6pt; }
+                /* Đáp án BM 6c: lưới 20 câu × A–D, ô đáp án đúng tô xám */
+                .bm-grid {
+                    width: 99%;
+                    border-collapse: collapse;
+                    table-layout: fixed;
+                    margin-bottom: 10pt;
+                    font-size: 11pt;
+                    break-inside: avoid;
+                }
+                .bm-grid th,
+                .bm-grid td {
+                    border: 1px solid #000;
+                    height: 15pt;
+                    padding: 0;
+                    text-align: center;
+                    font-weight: 700;
+                }
+                .bm-grid tr > :first-child { width: 22pt; text-align: left; padding-left: 3pt; }
+                .bm-grid td.is-key {
+                    background: #9a9a9a !important;
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                }
+                .bm-keyfoot { margin-top: 18pt; }
+                /* Đáp án giữa kỳ: bảng 2 cột */
+                .pr-key.pr-key2 { width: 60%; margin: 0 auto; }
+                .pr-key.pr-key2 td:last-child { font-weight: 700; }
+                #printArea { background: #fff !important; }
+                #printArea .pr-cols-2 .dt-opts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12pt; }
+                #printArea .pr-cols-4 .dt-opts { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 10pt; }
+                /* Phiếu đáp án: "Câu 1: A" xếp 4 cột */
+                .pr-answers {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    column-count: 4;
+                    column-gap: 18pt;
+                }
+                .pr-answers li {
+                    break-inside: avoid;
+                    padding: 2pt 0;
+                }
+                .pr-key {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                .pr-key th,
+                .pr-key td {
+                    border: 1px solid #000;
+                    padding: 4pt 8pt;
+                    text-align: left;
+                }
+                .pr-key th:first-child,
+                .pr-key td:first-child {
+                    width: 50pt;
+                    text-align: center;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="/css/lms.css?v=12" />
+        <link rel="stylesheet" href="/css/theme-ngoc.css?v=5" />
+        <link rel="stylesheet" href="/css/theme-gon.css?v=8" />
+        <link rel="stylesheet" href="/css/quizmatrix.css?v=14" />
+        <style>
+            /* Trang xem đề rộng hết trang: nội dung đề bên trái, thông tin + điều hướng bên phải */
+            .dt-view-body { max-width: none; padding: 0; background: none; border: 0; border-radius: 0; }
+            .dt-read { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+            .dt-read-main { min-width: 0; padding: 22px 26px; background: #fff; border: 1px solid var(--qm-line, #dbe7e4); border-radius: 16px; }
+            .dt-read-main .dt-q { scroll-margin-top: 140px; }
+            .dt-read-main .dt-q-text { font-size: 1.02rem; }
+            .dt-read-side { position: sticky; top: 120px; display: grid; gap: 14px; max-height: calc(100vh - 140px); overflow-y: auto; padding-bottom: 4px; }
+            .dt-side-card { padding: 14px 16px; background: #fff; border: 1px solid var(--qm-line, #dbe7e4); border-radius: 14px; }
+            .dt-side-card h2 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--qm-muted, #5b6f6b); margin: 0 0 10px; }
+            .dt-side-facts { margin: 0; display: grid; gap: 8px; }
+            .dt-side-facts > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+            .dt-side-facts dt { font-weight: 500; color: var(--qm-muted, #5b6f6b); font-size: 0.88rem; }
+            .dt-side-facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+            .dt-levelbar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; margin: 14px 0 8px; background: #eef3f2; }
+            .dt-levelbar .lv-DE, .dt-levels i.lv-DE { background: #34d399; }
+            .dt-levelbar .lv-TRUNG_BINH, .dt-levels i.lv-TRUNG_BINH { background: #fb923c; }
+            .dt-levelbar .lv-KHO, .dt-levels i.lv-KHO { background: #fb7185; }
+            .dt-levels { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--qm-muted, #5b6f6b); }
+            .dt-levels i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+            .dt-levels b { color: var(--qm-ink, #12312d); }
+            .dt-sibs { display: flex; flex-wrap: wrap; gap: 6px; }
+            .dt-sibs button { border: 1px solid var(--qm-line, #dbe7e4); background: #fff; border-radius: 10px; padding: 5px 10px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--qm-ink, #12312d); }
+            .dt-sibs button:hover { border-color: var(--qm-teal, #0f766e); }
+            .dt-sibs button.is-current { background: var(--qm-teal, #0f766e); border-color: var(--qm-teal, #0f766e); color: #fff; cursor: default; }
+            .dt-sibs small { font-weight: 500; opacity: 0.8; }
+            .dt-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+            .dt-chapters li { display: grid; gap: 1px; font-size: 0.88rem; }
+            .dt-chapters a { color: var(--qm-ink, #12312d); font-weight: 600; text-decoration: none; }
+            .dt-chapters a:hover { color: var(--qm-teal, #0f766e); text-decoration: underline; }
+            .dt-chapters span { color: var(--qm-muted, #5b6f6b); font-size: 0.8rem; }
+            .dt-jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; }
+            .dt-jump a { display: grid; place-items: center; height: 32px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; color: var(--qm-ink, #12312d); background: #f3f7f6; border-bottom: 3px solid transparent; }
+            .dt-jump a.lv-DE { border-bottom-color: #34d399; }
+            .dt-jump a.lv-TRUNG_BINH { border-bottom-color: #fb923c; }
+            .dt-jump a.lv-KHO { border-bottom-color: #fb7185; }
+            .dt-jump a:hover { background: #e2efec; }
+            @media (max-width: 1199.98px) {
+                .dt-read { grid-template-columns: minmax(0, 1fr); }
+                .dt-read-side { position: static; max-height: none; overflow: visible; order: -1; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+                .dt-side-jump { display: none; }
+            }
+            @media (max-width: 640px) {
+                .dt-read-main { padding: 14px; }
+            }
+        </style>
+    </head>
+    <body data-layout="lms">
+        <div class="app-shell">
+            <div id="sidebar-container"></div>
+            <main class="main-area">
+                <div id="header-container"></div>
+                <div
+                    class="page-content container-fluid px-3 px-lg-4 py-4 catalog-page"
+                >
+                    <div id="listView">
+                    <div class="catalog-heading">
+                        <div>
+                            <h1>Đề đã duyệt</h1>
+                        </div>
+                    </div>
+
+                    <div class="dt-banner d-none" id="apiBanner" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <div>
+                            <strong
+                                >Trang chưa kết nối được API quản lý đề
+                                thi.</strong
+                            >
+                            Kiểm tra file server đã có dòng
+                            <code>app.use("/api/dethi", ...)</code> và đã khởi
+                            động lại server chưa.
+                            <div class="mt-1" id="apiReason"></div>
+                        </div>
+                    </div>
+
+                    <section class="catalog-stats">
+                        <article class="catalog-stat stat-purple">
+                            <span class="catalog-stat-icon"
+                                ><i class="bi bi-file-earmark-text"></i></span
+                            ><span class="catalog-stat-label">Tổng số đề</span
+                            ><strong id="statTotal">—</strong
+                            ><small>Tất cả phiên bản đề</small>
+                        </article>
+                        <article class="catalog-stat stat-amber">
+                            <span class="catalog-stat-icon"
+                                ><i class="bi bi-patch-check"></i></span
+                            ><span class="catalog-stat-label">Đã duyệt</span
+                            ><strong id="statPending">—</strong
+                            ><small>Cố định, in được ngay</small>
+                        </article>
+                        <article class="catalog-stat stat-green">
+                            <span class="catalog-stat-icon"
+                                ><i class="bi bi-grid-3x3-gap"></i></span
+                            ><span class="catalog-stat-label">Ma trận</span
+                            ><strong id="statApproved">—</strong
+                            ><small>Đã dùng để sinh đề</small>
+                        </article>
+                        <article class="catalog-stat stat-blue">
+                            <span class="catalog-stat-icon"
+                                ><i class="bi bi-archive"></i></span
+                            ><span class="catalog-stat-label">Lưu trữ</span
+                            ><strong id="statArchived">—</strong
+                            ><small>Không còn dùng</small>
+                        </article>
+                    </section>
+
+                    <div
+                        id="pageMessage"
+                        class="alert d-none"
+                        role="alert"
+                    ></div>
+
+                    <section class="catalog-panel">
+                        <div class="catalog-panel-heading">
+                            <div class="catalog-title-group">
+                                <span class="catalog-heading-icon purple-icon"
+                                    ><i class="bi bi-list-ul"></i
+                                ></span>
+                                <div>
+                                    <h2>Danh sách đề</h2>
+                                    <p>Mới nhất hiển thị trước · Đề đã duyệt chỉ xóa được trong 24 giờ đầu; sau đó được giữ làm hồ sơ.</p>
+                                </div>
+                            </div>
+                            <span class="result-count" id="examResultCount"
+                                >0 đề</span
+                            >
+                        </div>
+                        <div class="catalog-toolbar">
+                            <div class="catalog-search">
+                                <i class="bi bi-search"></i
+                                ><input
+                                    id="examKeyword"
+                                    type="search"
+                                    placeholder="Tìm theo tên đề, mã đề hoặc học phần..."
+                                    aria-label="Tìm đề thi"
+                                />
+                            </div>
+                            <select
+                                class="form-select catalog-filter"
+                                id="examCourseFilter"
+                                aria-label="Lọc theo học phần"
+                            >
+                                <option value="">Tất cả học phần</option>
+                            </select>
+                            <select
+                                class="form-select catalog-filter"
+                                id="examMatrixFilter"
+                                aria-label="Lọc theo ma trận đề"
+                            >
+                                <option value="">Tất cả ma trận</option>
+                            </select>
+                            <select
+                                class="form-select catalog-filter"
+                                id="examStatusFilter"
+                                aria-label="Lọc theo trạng thái"
+                            >
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="DA_DUYET">Đã duyệt</option>
+                                <option value="DA_LUU_TRU">Đã lưu trữ</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive catalog-table-wrap">
+                            <table
+                                class="table catalog-table align-middle mb-0"
+                            >
+                                <thead>
+                                    <tr>
+                                        <th>MÃ ĐỀ</th>
+                                        <th>TÊN ĐỀ</th>
+                                        <th>HỌC PHẦN</th>
+                                        <th>SỐ CÂU</th>
+                                        <th>THỜI ĐIỂM SINH</th>
+                                        <th>TRẠNG THÁI</th>
+                                        <th class="text-end">THAO TÁC</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="examTableBody">
+                                    <tr>
+                                        <td
+                                            colspan="7"
+                                            class="table-placeholder"
+                                        >
+                                            Đang tải dữ liệu...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="catalog-table-footer">
+                            <span id="examTableSummary">Đang tải danh sách</span
+                            ><button
+                                class="btn btn-light btn-sm"
+                                id="refreshExams"
+                                type="button"
+                            >
+                                <i class="bi bi-arrow-clockwise"></i> Làm mới
+                            </button>
+                        </div>
+                    </section>
+                    </div>
+
+                    <!-- Trang xem đề (thay cho cửa sổ nhỏ) -->
+                    <section id="detailView" class="dt-view" hidden>
+                        <nav class="dt-view-crumb" aria-label="Đường dẫn">
+                            <a href="/dethi.html" id="backToList"><i class="bi bi-arrow-left"></i> Đề đã duyệt</a>
+                        </nav>
+                        <header class="dt-view-head">
+                            <div class="dt-view-title">
+                                <h1 id="detailTitle">Chi tiết đề thi</h1>
+                                <p id="detailSub"></p>
+                            </div>
+                            <div class="dt-view-actions">
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="showAnswers" checked />
+                                    <label class="form-check-label small fw-semibold" for="showAnswers">Hiện đáp án</label>
+                                </div>
+                                <a class="btn btn-outline-secondary" id="matrixExportBtn" href="#"><i class="bi bi-grid-3x3-gap me-1"></i> Tải ma trận</a>
+                                <button type="button" class="btn btn-outline-secondary" id="printKeyBtn"><i class="bi bi-key me-1"></i> In đáp án</button>
+                                <button type="button" class="btn btn-primary" id="printExamBtn"><i class="bi bi-printer me-1"></i> In đề</button>
+                            </div>
+                        </header>
+                        <div class="dt-view-body" id="detailBody"></div>
+                    </section>
+                </div>
+                <div id="footer-container"></div>
+            </main>
+        </div>
+
+        <!-- Modal xác nhận -->
+        <div
+            class="modal fade"
+            id="confirmModal"
+            tabindex="-1"
+            aria-labelledby="confirmTitle"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content catalog-modal">
+                    <div class="modal-header">
+                        <div>
+                            <span class="eyebrow">XÁC NHẬN</span>
+                            <h5 class="modal-title" id="confirmTitle">
+                                Xác nhận
+                            </h5>
+                        </div>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Đóng"
+                        ></button>
+                    </div>
+                    <div class="modal-body" id="confirmBody"></div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal"
+                        >
+                            Hủy
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-danger"
+                            id="confirmOkBtn"
+                        >
+                            Đồng ý
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vùng chỉ hiện khi in -->
+        <div id="printArea"></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/layout.js?v=15"></script>
+        <script src="/js/dethi.js?v=22"></script>
+    </body>
+</html>

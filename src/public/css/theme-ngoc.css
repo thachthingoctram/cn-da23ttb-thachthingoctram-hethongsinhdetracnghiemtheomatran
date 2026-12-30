@@ -1,0 +1,765 @@
+/* =====================================================================
+   theme-ngoc.css — Bộ màu "Xanh ngọc · Hồng đào" (pastel) cho QuizMatrix
+   Nạp SAU CÙNG trên mọi trang (sau lms.css và các <style> trong trang).
+   Muốn đổi tông: chỉ cần sửa các biến trong :root bên dưới.
+   ===================================================================== */
+:root {
+    /* Chữ / màu đậm */
+    --ng-ink: #134e4a;
+    --ng-ink-soft: #3f6b66;
+    --ng-muted: #6b8a86;
+    --ng-teal: #0f766e;
+    --ng-teal-hover: #0d6560;
+
+    /* Xanh ngọc pastel */
+    --ng-mint-50: #f1fbf8;
+    --ng-mint-100: #dcf5ee;
+    --ng-mint-200: #bfeadf;
+    --ng-mint-300: #96dbcb;
+    --ng-mint-500: #2fb3a1;
+
+    /* Hồng đào pastel */
+    --ng-peach-50: #fff6f3;
+    --ng-peach-100: #ffe5de;
+    --ng-peach-200: #ffd0c4;
+    --ng-peach-300: #fbb3a3;
+    --ng-coral: #e9786b;
+    --ng-coral-ink: #8a3426;
+
+    /* Màu phụ cho thẻ thống kê / ô học phần */
+    --ng-sky-100: #dcf0f8;
+    --ng-sky-300: #a6d8ec;
+    --ng-sky-ink: #0b4a6a;
+    --ng-lemon-100: #e6f6d9;
+    --ng-lemon-300: #bfe5a0;
+    --ng-lemon-ink: #3a5a12;
+    --ng-pink-100: #fde3ec;
+    --ng-pink-300: #f5b5c9;
+    --ng-pink-ink: #8a1d4b;
+    --ng-lilac-100: #ece7fb;
+    --ng-lilac-300: #cbbff2;
+    --ng-lilac-ink: #4a3a8c;
+
+    --ng-line: #d9ede8;
+    --ng-bg: #f5fbf9;
+    --ng-shadow: 0 12px 28px -20px rgba(15, 118, 110, 0.45);
+    --ng-shadow-hover: 0 20px 38px -18px rgba(15, 118, 110, 0.5);
+
+    /* Biến cũ của lms.css → trỏ sang tông mới */
+    --lms-ink: var(--ng-ink);
+    --lms-text: #2f4f4b;
+    --lms-muted: var(--ng-muted);
+    --lms-line: var(--ng-line);
+    --lms-primary: var(--ng-teal);
+    --lms-soft: var(--ng-mint-100);
+    --lms-accent: var(--ng-coral);
+    --lms-grad: linear-gradient(120deg, var(--ng-mint-300), var(--ng-peach-300));
+    --eg-accent: linear-gradient(90deg, var(--ng-coral), var(--ng-peach-300));
+
+    /* Bootstrap */
+    --bs-primary: #0f766e;
+    --bs-primary-rgb: 15, 118, 110;
+    --bs-link-color: #0f766e;
+    --bs-link-color-rgb: 15, 118, 110;
+    --bs-link-hover-color: #0d6560;
+    --bs-focus-ring-color: rgba(47, 179, 161, 0.3);
+}
+
+/* ---------- Nền trang ---------- */
+html body[data-layout="lms"] {
+    background:
+        radial-gradient(720px 480px at -6% 6%, rgba(150, 219, 203, 0.35), transparent 70%),
+        radial-gradient(640px 460px at 106% 0%, rgba(255, 208, 196, 0.45), transparent 70%),
+        radial-gradient(760px 520px at 100% 90%, rgba(166, 216, 236, 0.3), transparent 70%),
+        radial-gradient(700px 500px at 0% 100%, rgba(253, 227, 236, 0.45), transparent 70%),
+        var(--ng-bg) !important;
+    background-attachment: fixed !important;
+    color: var(--lms-text);
+}
+
+/* ---------- Thanh điều hướng ---------- */
+html body[data-layout="lms"] .lms-nav {
+    background: linear-gradient(90deg, #d4f2ea 0%, #dff3f1 50%, #ffe7e0 100%) !important;
+    box-shadow: 0 1px 0 var(--ng-line), 0 10px 24px -18px rgba(15, 118, 110, 0.45) !important;
+}
+html body[data-layout="lms"] .lms-brand,
+html body[data-layout="lms"] .lms-brand strong {
+    color: var(--ng-ink) !important;
+    -webkit-text-fill-color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .lms-brand small {
+    color: var(--ng-muted) !important;
+}
+html body[data-layout="lms"] .lms-brand-mark {
+    background: var(--ng-teal) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 14px -6px rgba(15, 118, 110, 0.6) !important;
+}
+html body[data-layout="lms"] .lms-link {
+    color: var(--ng-ink-soft) !important;
+}
+html body[data-layout="lms"] .lms-link:hover {
+    color: var(--ng-ink) !important;
+    background: rgba(255, 255, 255, 0.55) !important;
+}
+html body[data-layout="lms"] .lms-link.active {
+    color: var(--ng-ink) !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+}
+html body[data-layout="lms"] .lms-link.active::after {
+    background: var(--ng-coral) !important;
+}
+@media (max-width: 1020px) {
+    html body[data-layout="lms"] .lms-links {
+        background: #f1fbf8 !important;
+        box-shadow: 0 20px 36px -20px rgba(15, 118, 110, 0.45);
+    }
+    html body[data-layout="lms"] .lms-link.active,
+    html body[data-layout="lms"] .lms-link:hover {
+        background: var(--ng-mint-100) !important;
+        box-shadow: inset 3px 0 0 var(--ng-coral) !important;
+    }
+}
+html body[data-layout="lms"] .lms-icon-btn,
+html body[data-layout="lms"] .lms-search {
+    background: rgba(255, 255, 255, 0.65) !important;
+    border-color: var(--ng-mint-200) !important;
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .lms-icon-btn:hover,
+html body[data-layout="lms"] .lms-search:hover {
+    background: #fff !important;
+    border-color: var(--ng-mint-300) !important;
+}
+html body[data-layout="lms"] .lms-search:focus-within {
+    background: #fff !important;
+    border-color: var(--ng-mint-500) !important;
+    box-shadow: 0 0 0 3px rgba(233, 120, 107, 0.25) !important;
+}
+html body[data-layout="lms"] .lms-search input {
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .lms-icon-btn .lms-dot {
+    background: var(--ng-coral) !important;
+    border-color: #fff !important;
+}
+html body[data-layout="lms"] .lms-user {
+    background: rgba(255, 255, 255, 0.65) !important;
+    border-color: var(--ng-mint-200) !important;
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .lms-user small,
+html body[data-layout="lms"] .lms-user > i {
+    color: var(--ng-muted) !important;
+}
+html body[data-layout="lms"] .lms-avatar {
+    background: var(--ng-peach-200) !important;
+    color: var(--ng-coral-ink) !important;
+}
+html body[data-layout="lms"] .lms-user-menu .dropdown-item:hover {
+    background: var(--ng-mint-100);
+    color: var(--ng-teal);
+}
+
+/* ---------- Dải tiêu đề trang + banner trang Tổng quan ---------- */
+html body[data-layout="lms"] .catalog-heading,
+html body[data-layout="lms"] .welcome-banner {
+    background:
+        radial-gradient(380px 240px at 82% 120%, rgba(255, 208, 196, 0.85), transparent 70%),
+        radial-gradient(320px 220px at 6% -20%, rgba(255, 255, 255, 0.7), transparent 70%),
+        linear-gradient(115deg, #c9efe5 0%, #d8f2f1 48%, #ffe6df 100%) !important;
+    color: var(--ng-ink) !important;
+    border: 1px solid #c8eadf !important;
+    box-shadow: 0 18px 40px -26px rgba(15, 118, 110, 0.55) !important;
+}
+html body[data-layout="lms"] .catalog-heading::before {
+    background:
+        radial-gradient(rgba(15, 118, 110, 0.12) 1px, transparent 1.6px) 0 0 / 16px 16px,
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15)) !important;
+}
+html body[data-layout="lms"] .catalog-heading::after {
+    background: rgba(233, 120, 107, 0.35) !important;
+}
+html body[data-layout="lms"] .catalog-heading h1,
+html body[data-layout="lms"] .welcome-banner h1 {
+    color: var(--ng-ink) !important;
+    -webkit-text-fill-color: var(--ng-ink) !important;
+    text-shadow: none !important;
+}
+html body[data-layout="lms"] .catalog-heading h1::after {
+    background: linear-gradient(90deg, var(--ng-coral), var(--ng-peach-300)) !important;
+}
+html body[data-layout="lms"] .catalog-heading p,
+html body[data-layout="lms"] .welcome-banner p {
+    color: var(--ng-ink-soft) !important;
+}
+html body[data-layout="lms"] .catalog-heading .eyebrow,
+html body[data-layout="lms"] .welcome-banner .eyebrow {
+    color: var(--ng-muted) !important;
+}
+html body[data-layout="lms"] .catalog-heading .eyebrow a {
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .catalog-heading .eyebrow a:hover {
+    color: var(--ng-coral) !important;
+}
+html body[data-layout="lms"] .catalog-heading .eyebrow .crumb-current {
+    color: var(--ng-coral-ink) !important;
+}
+/* Nút trong dải tiêu đề: nút chính xanh ngọc đậm, nút phụ trắng */
+html body[data-layout="lms"] .catalog-heading .btn,
+html body[data-layout="lms"] .catalog-heading .catalog-primary {
+    background: var(--ng-teal) !important;
+    color: #fff !important;
+    box-shadow: 0 10px 22px -10px rgba(15, 118, 110, 0.7) !important;
+}
+html body[data-layout="lms"] .catalog-heading .btn:hover,
+html body[data-layout="lms"] .catalog-heading .catalog-primary:hover {
+    background: var(--ng-teal-hover) !important;
+    color: #fff !important;
+}
+html body[data-layout="lms"] .catalog-heading .btn-outline-success {
+    background: rgba(255, 255, 255, 0.75) !important;
+    color: var(--ng-teal) !important;
+    box-shadow: inset 0 0 0 1px var(--ng-mint-300) !important;
+}
+html body[data-layout="lms"] .catalog-heading .btn-outline-success:hover {
+    background: #fff !important;
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .welcome-banner .welcome-tags span {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid var(--ng-mint-200) !important;
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .welcome-banner .welcome-tags i {
+    color: var(--ng-coral) !important;
+}
+html body[data-layout="lms"] .welcome-banner .wave,
+html body[data-layout="lms"] .welcome-banner .sparkle {
+    color: var(--ng-coral) !important;
+}
+html body[data-layout="lms"] .welcome-banner .book-stack {
+    background: linear-gradient(135deg, var(--ng-mint-300), var(--ng-peach-300)) !important;
+}
+html body[data-layout="lms"] .welcome-banner .orb {
+    background: rgba(255, 255, 255, 0.55) !important;
+}
+html body[data-layout="lms"] .welcome-banner .cap-icon {
+    color: var(--ng-teal) !important;
+}
+
+/* ---------- Thẻ thống kê (mọi trang) ---------- */
+html body[data-layout="lms"] .catalog-page .catalog-stat,
+html body[data-layout="lms"] .stat-card:not(.page-card) {
+    --st-bg: var(--ng-mint-100);
+    --st-bd: var(--ng-mint-200);
+    --st-ink: var(--ng-ink);
+    --st-icon: var(--ng-teal);
+    background: var(--st-bg) !important;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)) !important;
+    background-color: var(--st-bg) !important;
+    border: 1px solid var(--st-bd) !important;
+    color: var(--st-ink) !important;
+    box-shadow: 0 12px 26px -20px var(--st-icon) !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat:hover,
+html body[data-layout="lms"] .stat-card:not(.page-card):hover {
+    box-shadow: 0 18px 34px -18px var(--st-icon) !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat.stat-blue,
+html body[data-layout="lms"] .stat-card.stat-blue {
+    --st-bg: var(--ng-sky-100);
+    --st-bd: var(--ng-sky-300);
+    --st-ink: var(--ng-sky-ink);
+    --st-icon: #2b8fbd;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat.stat-purple {
+    --st-bg: var(--ng-mint-100);
+    --st-bd: var(--ng-mint-200);
+    --st-ink: var(--ng-ink);
+    --st-icon: var(--ng-mint-500);
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat.stat-green,
+html body[data-layout="lms"] .stat-card.stat-green {
+    --st-bg: var(--ng-lemon-100);
+    --st-bd: var(--ng-lemon-300);
+    --st-ink: var(--ng-lemon-ink);
+    --st-icon: #6aa33a;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat.stat-amber,
+html body[data-layout="lms"] .stat-card.stat-amber {
+    --st-bg: var(--ng-peach-100);
+    --st-bd: var(--ng-peach-200);
+    --st-ink: var(--ng-coral-ink);
+    --st-icon: var(--ng-coral);
+}
+html body[data-layout="lms"] .stat-card.stat-pink {
+    --st-bg: var(--ng-pink-100);
+    --st-bd: var(--ng-pink-300);
+    --st-ink: var(--ng-pink-ink);
+    --st-icon: #d9658e;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat::before,
+html body[data-layout="lms"] .catalog-page .catalog-stat::after,
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-shape {
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    background-color: rgba(255, 255, 255, 0.35) !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat *,
+html body[data-layout="lms"] .stat-card:not(.page-card) * {
+    color: var(--st-ink) !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat small,
+html body[data-layout="lms"] .catalog-page .catalog-stat-label,
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-label,
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-footer,
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-sub {
+    opacity: 0.85;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat-icon,
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-icon {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 6px 14px -8px var(--st-icon) !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat-icon i,
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-icon i,
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-arrow {
+    color: var(--st-icon) !important;
+}
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-trend {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border-color: transparent !important;
+}
+
+/* Thẻ thống kê trang Ngân hàng câu hỏi */
+html body[data-layout="lms"] .stat-card.page-card {
+    border: 1px solid var(--ng-line) !important;
+    box-shadow: var(--ng-shadow) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-total {
+    background: linear-gradient(135deg, var(--ng-mint-100), #fff 70%) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-active {
+    background: linear-gradient(135deg, var(--ng-lemon-100), #fff 70%) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-pending {
+    background: linear-gradient(135deg, var(--ng-peach-100), #fff 70%) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-total .stat-icon {
+    background: var(--ng-mint-300) !important;
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-active .stat-icon {
+    background: var(--ng-lemon-300) !important;
+    color: var(--ng-lemon-ink) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-pending .stat-icon {
+    background: var(--ng-peach-300) !important;
+    color: var(--ng-coral-ink) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-total .stat-value {
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-active .stat-value {
+    color: var(--ng-lemon-ink) !important;
+}
+html body[data-layout="lms"] .stat-card.stat-pending .stat-value {
+    color: var(--ng-coral-ink) !important;
+}
+html body[data-layout="lms"] .stat-card .stat-icon i {
+    color: inherit !important;
+}
+
+/* Hàng thống kê dưới dải tiêu đề (trang Học phần) */
+html body[data-layout="lms"] .lms-statbar-item {
+    border-color: var(--ng-line) !important;
+}
+html body[data-layout="lms"] .lms-statbar-item.tone-indigo { --t1: #2fb3a1; --t2: #96dbcb; --tb: var(--ng-mint-100); --ti: var(--ng-ink); }
+html body[data-layout="lms"] .lms-statbar-item.tone-green { --t1: #6aa33a; --t2: #bfe5a0; --tb: var(--ng-lemon-100); --ti: var(--ng-lemon-ink); }
+html body[data-layout="lms"] .lms-statbar-item.tone-orange { --t1: #e9786b; --t2: #fbb3a3; --tb: var(--ng-peach-100); --ti: var(--ng-coral-ink); }
+html body[data-layout="lms"] .lms-statbar-item.tone-pink { --t1: #d9658e; --t2: #f5b5c9; --tb: var(--ng-pink-100); --ti: var(--ng-pink-ink); }
+html body[data-layout="lms"] .lms-statbar-icon {
+    background: var(--tb) !important;
+    color: var(--ti) !important;
+    box-shadow: inset 0 0 0 1px var(--t2) !important;
+}
+html body[data-layout="lms"] .lms-statbar-item::after {
+    background: var(--t2) !important;
+    opacity: 0.35 !important;
+}
+html body[data-layout="lms"] .lms-statbar-item strong {
+    color: var(--ng-ink) !important;
+}
+
+/* ---------- Khung danh sách, bảng, bộ lọc ---------- */
+html body[data-layout="lms"] .catalog-panel,
+html body[data-layout="lms"] .panel,
+html body[data-layout="lms"] .date-card,
+html body[data-layout="lms"] .page-card,
+html body[data-layout="lms"] .course-toolbar {
+    border-color: var(--ng-line) !important;
+    box-shadow: var(--ng-shadow) !important;
+}
+html body[data-layout="lms"] .catalog-heading-icon,
+html body[data-layout="lms"] .heading-icon,
+html body[data-layout="lms"] .card-icon,
+html body[data-layout="lms"] .section-icon,
+html body[data-layout="lms"] .date-icon {
+    background: var(--ng-mint-100) !important;
+    background-image: none !important;
+    color: var(--ng-teal) !important;
+    box-shadow: inset 0 0 0 1px var(--ng-mint-200) !important;
+}
+html body[data-layout="lms"] .catalog-heading-icon i,
+html body[data-layout="lms"] .heading-icon i,
+html body[data-layout="lms"] .date-icon i {
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .result-count,
+html body[data-layout="lms"] .alert-count,
+html body[data-layout="lms"] #resultCount {
+    background: var(--ng-mint-100) !important;
+    border: 1px solid var(--ng-mint-200) !important;
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .catalog-table thead th,
+html body[data-layout="lms"] #academicCatalog .table thead th,
+html body[data-layout="lms"] .qb-table thead th,
+html body[data-layout="lms"] .exam-table thead th {
+    background: var(--ng-mint-50) !important;
+    color: var(--ng-ink-soft) !important;
+    border-bottom: 1px solid var(--ng-line) !important;
+}
+html body[data-layout="lms"] .catalog-table tbody tr:hover td,
+html body[data-layout="lms"] .qb-table tbody tr:hover td {
+    background: #f7fcfb !important;
+}
+html body[data-layout="lms"] .catalog-row-icon,
+html body[data-layout="lms"] .catalog-main-cell > span:first-child {
+    background: var(--ng-mint-100) !important;
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .catalog-code {
+    background: var(--ng-peach-50) !important;
+    border-color: var(--ng-peach-200) !important;
+    color: var(--ng-coral-ink) !important;
+}
+html body[data-layout="lms"] .catalog-action {
+    border-color: var(--ng-line) !important;
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .catalog-action:hover,
+html body[data-layout="lms"] .catalog-table tbody td:last-child button:hover {
+    background: var(--ng-mint-100) !important;
+    border-color: var(--ng-mint-300) !important;
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .catalog-search:focus-within,
+html body[data-layout="lms"] .form-control:focus,
+html body[data-layout="lms"] .form-select:focus,
+html body[data-layout="lms"] .catalog-filter:focus,
+html body[data-layout="lms"] .ts-wrapper.focus .ts-control {
+    border-color: var(--ng-mint-500) !important;
+    box-shadow: 0 0 0 3px rgba(47, 179, 161, 0.18) !important;
+}
+html body[data-layout="lms"] .catalog-search i {
+    color: var(--ng-mint-500) !important;
+}
+html body[data-layout="lms"] .ts-dropdown .active {
+    background: var(--ng-mint-100) !important;
+    color: var(--ng-ink) !important;
+}
+
+/* ---------- Nút ---------- */
+html body[data-layout="lms"] .btn-primary,
+html body[data-layout="lms"] .catalog-primary,
+html body[data-layout="lms"] #academicCatalog .btn-primary:not(:disabled) {
+    background: var(--ng-teal) !important;
+    background-image: none !important;
+    border-color: var(--ng-teal) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 18px -10px rgba(15, 118, 110, 0.7) !important;
+}
+html body[data-layout="lms"] .btn-primary:hover,
+html body[data-layout="lms"] .catalog-primary:hover,
+html body[data-layout="lms"] #academicCatalog .btn-primary:not(:disabled):hover {
+    background: var(--ng-teal-hover) !important;
+    border-color: var(--ng-teal-hover) !important;
+    color: #fff !important;
+}
+html body[data-layout="lms"] #academicCatalog .btn-primary:disabled {
+    background: var(--ng-mint-200) !important;
+    color: var(--ng-ink-soft) !important;
+}
+html body[data-layout="lms"] .btn-outline-primary {
+    border-color: var(--ng-mint-300) !important;
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .btn-outline-primary:hover {
+    background: var(--ng-mint-100) !important;
+}
+html body[data-layout="lms"] .course-refresh:hover,
+html body[data-layout="lms"] .catalog-table-footer .btn:hover {
+    border-color: var(--ng-mint-300) !important;
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .view-toggle button[aria-pressed="true"] {
+    background: var(--ng-teal) !important;
+    color: #fff !important;
+}
+html body[data-layout="lms"] .view-toggle button:hover {
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .panel-link,
+html body[data-layout="lms"] .view-all,
+html body[data-layout="lms"] a.btn-text,
+html body[data-layout="lms"] .btn-text {
+    color: var(--ng-teal) !important;
+}
+
+/* Tab */
+html body[data-layout="lms"] #academicCatalog .nav-tabs {
+    background: var(--ng-mint-50) !important;
+    border-color: var(--ng-line) !important;
+}
+html body[data-layout="lms"] #academicCatalog .nav-tabs .nav-link:hover {
+    background: var(--ng-mint-100) !important;
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] #academicCatalog .nav-tabs .nav-link.active,
+html body[data-layout="lms"] .sd-tab.is-active {
+    background: #fff !important;
+    background-image: none !important;
+    color: var(--ng-ink) !important;
+    box-shadow: 0 0 0 1px var(--ng-mint-300), 0 6px 14px -8px rgba(15, 118, 110, 0.5) !important;
+}
+html body[data-layout="lms"] #chapterForm,
+html body[data-layout="lms"] #outcomeForm,
+html body[data-layout="lms"] #linkForm {
+    background: var(--ng-mint-50) !important;
+    border-color: var(--ng-mint-200) !important;
+    border-left-color: var(--ng-mint-500) !important;
+}
+html body[data-layout="lms"] #linkChapterName {
+    background: var(--ng-mint-100) !important;
+    color: var(--ng-teal) !important;
+}
+
+/* Modal */
+html body[data-layout="lms"] .catalog-modal .modal-header,
+html body[data-layout="lms"] .modal-content .modal-header {
+    background: linear-gradient(120deg, var(--ng-mint-100), var(--ng-peach-50)) !important;
+    border-bottom-color: var(--ng-line) !important;
+}
+html body[data-layout="lms"] .catalog-modal .modal-header .eyebrow {
+    color: var(--ng-coral) !important;
+}
+html body[data-layout="lms"] .qb-modal-icon {
+    background: var(--ng-mint-200) !important;
+    color: var(--ng-ink) !important;
+}
+
+/* Chữ nhỏ dạng "QUIZMATRIX / ..." còn sót */
+html body[data-layout="lms"] .eyebrow,
+html body[data-layout="lms"] .date-label {
+    color: var(--ng-coral) !important;
+}
+
+/* ---------- Khu vực học phần ---------- */
+html body[data-layout="lms"] .course-section-head h2::before {
+    background: linear-gradient(180deg, var(--ng-mint-500), var(--ng-coral)) !important;
+}
+
+/* Ô học phần: bìa pastel, chữ đậm cùng tông */
+html body[data-layout="lms"] .course-card {
+    border-color: var(--ng-line) !important;
+}
+html body[data-layout="lms"] .course-card.tone-1 { --c1: #bfeadf; --c2: #96dbcb; --ink: #0f5f58; }
+html body[data-layout="lms"] .course-card.tone-2 { --c1: #d4eef8; --c2: #a6d8ec; --ink: #0b4a6a; }
+html body[data-layout="lms"] .course-card.tone-3 { --c1: #e2f5d4; --c2: #bfe5a0; --ink: #3a5a12; }
+html body[data-layout="lms"] .course-card.tone-4 { --c1: #fde3ec; --c2: #f5b5c9; --ink: #8a1d4b; }
+html body[data-layout="lms"] .course-card.tone-5 { --c1: #ffe5de; --c2: #fbb3a3; --ink: #8a3426; }
+html body[data-layout="lms"] .course-card.tone-6 { --c1: #ece7fb; --c2: #cbbff2; --ink: #4a3a8c; }
+html body[data-layout="lms"] .course-card.is-inactive { --c1: #eef1f4; --c2: #d5dbe2; --ink: #475569; }
+html body[data-layout="lms"] .course-card {
+    box-shadow: 0 10px 24px -18px var(--ink) !important;
+}
+html body[data-layout="lms"] .course-card:hover {
+    border-color: var(--c2) !important;
+    box-shadow: 0 20px 38px -20px var(--ink) !important;
+}
+html body[data-layout="lms"] .course-cover {
+    background:
+        radial-gradient(circle at 90% 125%, rgba(255, 255, 255, 0.5) 0 52px, transparent 53px),
+        radial-gradient(circle at 70% -30%, rgba(255, 255, 255, 0.45) 0 40px, transparent 41px),
+        radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.6px) 0 0 / 14px 14px,
+        linear-gradient(135deg, var(--c1), var(--c2)) !important;
+}
+html body[data-layout="lms"] .course-code {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(255, 255, 255, 0.9) !important;
+    color: var(--ink) !important;
+}
+html body[data-layout="lms"] .course-state {
+    color: var(--ink) !important;
+}
+html body[data-layout="lms"] .course-state::before {
+    background: #34b37a !important;
+}
+html body[data-layout="lms"] .course-card.is-inactive .course-state::before {
+    background: #94a3b8 !important;
+}
+html body[data-layout="lms"] .course-avatar {
+    background: #fff !important;
+    color: var(--ink) !important;
+    box-shadow: 0 0 0 4px #fff, 0 8px 18px -8px var(--ink) !important;
+}
+html body[data-layout="lms"] .course-actions button.course-open {
+    background: var(--c1) !important;
+    color: var(--ink) !important;
+    box-shadow: inset 0 0 0 1px var(--c2) !important;
+}
+html body[data-layout="lms"] .course-actions button.course-open:hover:not(:disabled) {
+    background: var(--ink) !important;
+    color: #fff !important;
+}
+html body[data-layout="lms"] .course-card.is-inactive .course-actions button.course-open {
+    background: #eef1f4 !important;
+    color: #94a3b8 !important;
+    box-shadow: none !important;
+}
+html body[data-layout="lms"] .course-actions button:hover:not(:disabled) {
+    background: var(--c1) !important;
+    color: var(--ink) !important;
+}
+
+/* ---------- Nút nổi + ngăn Mục lục / Tiện ích ---------- */
+html body[data-layout="lms"] .lms-float {
+    background: var(--ng-teal) !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 3px #fff, 0 10px 22px -8px rgba(15, 118, 110, 0.7) !important;
+}
+html body[data-layout="lms"] .lms-float:focus-visible {
+    outline-color: var(--ng-coral) !important;
+}
+html body[data-layout="lms"] .lms-backdrop {
+    background: rgba(19, 78, 74, 0.25) !important;
+}
+html body[data-layout="lms"] .lms-drawer-head {
+    background: linear-gradient(120deg, var(--ng-mint-100), var(--ng-peach-100)) !important;
+    border-bottom: 1px solid var(--ng-line) !important;
+}
+html body[data-layout="lms"] .lms-drawer-head h2 {
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .lms-drawer-head button {
+    background: #fff !important;
+    color: var(--ng-teal) !important;
+    box-shadow: 0 0 0 1px var(--ng-mint-200) !important;
+}
+html body[data-layout="lms"] .lms-drawer-head button:hover {
+    background: var(--ng-teal) !important;
+    color: #fff !important;
+}
+html body[data-layout="lms"] .lms-drawer-label {
+    color: var(--ng-coral) !important;
+}
+html body[data-layout="lms"] .lms-drawer-item {
+    color: #2f4f4b !important;
+}
+html body[data-layout="lms"] .lms-drawer-item i {
+    background: var(--ng-mint-50) !important;
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .lms-drawer-item:hover,
+html body[data-layout="lms"] .lms-drawer-item:focus-visible {
+    background: var(--ng-mint-50) !important;
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .lms-drawer-item.is-current {
+    background: linear-gradient(90deg, var(--ng-mint-100), var(--ng-peach-50)) !important;
+    color: var(--ng-ink) !important;
+    box-shadow: inset 3px 0 0 var(--ng-coral) !important;
+}
+html body[data-layout="lms"] .lms-drawer-item.is-current i {
+    background: var(--ng-teal) !important;
+    color: #fff !important;
+}
+@media (min-width: 1100px) {
+    html body[data-layout="lms"].lms-toc-docked #lmsToc {
+        box-shadow: 1px 0 0 var(--ng-line), 12px 0 30px -26px rgba(15, 118, 110, 0.6) !important;
+    }
+}
+
+/* Khung chọn được highlight khi bấm "Chương" */
+html body[data-layout="lms"] #academicCatalog.is-highlight {
+    box-shadow: 0 0 0 3px rgba(47, 179, 161, 0.45), var(--ng-shadow) !important;
+}
+
+/* Chân trang */
+html body[data-layout="lms"] .page-footer strong,
+html body[data-layout="lms"] .page-footer a {
+    color: var(--ng-teal) !important;
+}
+html body[data-layout="lms"] .page-footer i {
+    color: var(--ng-coral) !important;
+}
+
+/* ---------- Các chỗ tím còn sót trong từng trang ---------- */
+html body[data-layout="lms"] .catalog-page .catalog-stat:is(.stat-blue, .stat-purple, .stat-green, .stat-amber) :is(.catalog-stat-label, strong, small) {
+    color: var(--st-ink) !important;
+    -webkit-text-fill-color: var(--st-ink) !important;
+}
+html body[data-layout="lms"] .stat-card.page-card .stat-value {
+    -webkit-text-fill-color: currentColor !important;
+    background: none !important;
+}
+html body[data-layout="lms"] .qb-section-title i,
+html body[data-layout="lms"] .sd-step {
+    background: var(--ng-mint-100) !important;
+    color: var(--ng-teal) !important;
+    box-shadow: inset 0 0 0 1px var(--ng-mint-200) !important;
+}
+html body[data-layout="lms"] :is(.mx-code, .sd-code, .dt-code, .catalog-type) {
+    background: var(--ng-mint-100) !important;
+    border-color: var(--ng-mint-200) !important;
+    color: var(--ng-ink) !important;
+}
+html body[data-layout="lms"] .catalog-type.type-department {
+    background: var(--ng-peach-100) !important;
+    color: var(--ng-coral-ink) !important;
+}
+/* Chấm chú thích biểu đồ trang Tổng quan */
+html body[data-layout="lms"] .legend-dot.dot-blue { background: #5ccdb8 !important; }
+html body[data-layout="lms"] .legend-dot.dot-purple { background: #f7c59a !important; }
+html body[data-layout="lms"] .legend-dot.dot-violet { background: #f29a8e !important; }
+html body[data-layout="lms"] .questions-page .stat-card.stat-total .stat-value { color: var(--ng-ink) !important; }
+html body[data-layout="lms"] .questions-page .stat-card.stat-active .stat-value { color: var(--ng-lemon-ink) !important; }
+html body[data-layout="lms"] .questions-page .stat-card.stat-pending .stat-value { color: var(--ng-coral-ink) !important; }
+html body[data-layout="lms"] .questions-page .stat-card .stat-icon {
+    box-shadow: 0 8px 16px -10px rgba(15, 118, 110, 0.6) !important;
+}
+html body[data-layout="lms"] .questions-page #totalQuestions { color: var(--ng-ink) !important; }
+html body[data-layout="lms"] .questions-page #activeQuestions { color: var(--ng-lemon-ink) !important; }
+html body[data-layout="lms"] .questions-page #pendingQuestions { color: var(--ng-coral-ink) !important; }
+
+/* Thẻ tên trong menu tài khoản */
+.lms-user-card {
+    padding: 8px 12px 6px;
+}
+.lms-user-card strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ng-ink);
+}
+.lms-user-card small {
+    display: block;
+    font-size: 12px;
+    color: var(--ng-muted);
+    word-break: break-all;
+}
+html body[data-layout="lms"] .lms-user-menu .dropdown-item i {
+    color: var(--ng-teal);
+}

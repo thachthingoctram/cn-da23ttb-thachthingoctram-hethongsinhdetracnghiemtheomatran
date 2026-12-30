@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Đăng nhập | QuizMatrix</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/css/auth.css?v=3" />
+    </head>
+    <body class="auth-page">
+        <main class="auth-box">
+            <a class="auth-box-brand" href="/login.html">
+                <span class="auth-brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                <span>
+                    <strong>QuizMatrix</strong>
+                    <small>Ngân hàng câu hỏi &amp; sinh đề</small>
+                </span>
+            </a>
+
+            <section class="auth-card">
+                <h1 class="auth-title">Đăng nhập</h1>
+                <p class="lead">Dùng tài khoản do quản trị viên cấp cho bạn.</p>
+
+                <div class="auth-alert" id="alert" role="alert"></div>
+
+                <form id="loginForm" novalidate>
+                    <div class="auth-field">
+                        <label for="username">Tên đăng nhập hoặc email</label>
+                        <div class="auth-input">
+                            <i class="bi bi-person"></i>
+                            <input
+                                id="username"
+                                name="username"
+                                autocomplete="username"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                placeholder="vd: nguyenvana"
+                                required
+                                autofocus
+                            />
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label for="password">Mật khẩu</label>
+                        <div class="auth-input">
+                            <i class="bi bi-lock"></i>
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="Nhập mật khẩu"
+                                required
+                            />
+                            <button type="button" class="auth-eye" data-toggle="password" aria-label="Hiện mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="auth-row">
+                        <label class="auth-check">
+                            <input type="checkbox" id="remember" /> Ghi nhớ đăng nhập
+                        </label>
+                    </div>
+                    <button class="auth-btn" type="submit" id="submitBtn">
+                        Đăng nhập <i class="bi bi-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="auth-help">
+                    <i class="bi bi-info-circle"></i>
+                    Quên mật khẩu hoặc chưa có tài khoản? Liên hệ quản trị viên để được cấp lại.
+                </p>
+            </section>
+
+            <p class="auth-copy">© 2026 QuizMatrix · Ngân hàng câu hỏi &amp; sinh đề thi theo ma trận</p>
+        </main>
+        <script src="/js/auth-pages.js?v=2"></script>
+    </body>
+</html>

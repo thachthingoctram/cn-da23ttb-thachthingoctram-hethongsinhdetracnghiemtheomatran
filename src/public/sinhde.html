@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sinh đề | QuizMatrix</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/catalog.css" />
+        <link rel="stylesheet" href="/css/theme-pastel.css" />
+
+        <style>
+            /* ===== Riêng cho trang Sinh đề thi ===== */
+            .sd-banner {
+                display: flex;
+                gap: 0.75rem;
+                align-items: flex-start;
+                padding: 0.85rem 1.1rem;
+                margin-bottom: 1.25rem;
+                border: 1px dashed #fda4af;
+                border-radius: 14px;
+                background: #fff1f2;
+                color: #9f1239;
+                font-size: 0.9rem;
+            }
+            #pageMessage {
+                border-radius: 12px;
+                font-size: 0.92rem;
+                scroll-margin-top: 90px;
+            }
+            .sd-body {
+                padding: 1.25rem 1.5rem 1.5rem;
+            }
+            .sd-body .form-label {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #334155;
+            }
+            .sd-body .form-control,
+            .sd-body .form-select {
+                border-color: #e2ddf3;
+                border-radius: 10px;
+                padding-top: 0.55rem;
+                padding-bottom: 0.55rem;
+                font-size: 0.92rem;
+            }
+            .sd-step {
+                display: inline-grid;
+                place-items: center;
+                width: 26px;
+                height: 26px;
+                margin-right: 0.35rem;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #c7d2fe, #fbcfe8);
+                color: #4c1d95;
+                font-size: 0.8rem;
+                font-weight: 700;
+            }
+            .sd-empty {
+                padding: 2rem 1rem;
+                text-align: center;
+                color: #64748b;
+                font-size: 0.92rem;
+            }
+            .sd-empty i {
+                display: block;
+                font-size: 2rem;
+                color: #c4b5fd;
+                margin-bottom: 0.5rem;
+            }
+            .sd-note {
+                font-size: 0.86rem;
+                color: #64748b;
+            }
+
+            /* Thông tin ma trận */
+            .sd-facts {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 0.75rem;
+                margin: 1.1rem 0 0.9rem;
+            }
+            .sd-facts > div {
+                padding: 0.75rem 0.9rem;
+                border: 1px solid #ece5fc;
+                border-radius: 14px;
+                background: linear-gradient(135deg, #f8f6ff, #fdf5fb);
+            }
+            .sd-facts span {
+                display: block;
+                font-size: 0.76rem;
+                font-weight: 600;
+                color: #64748b;
+            }
+            .sd-facts strong {
+                font-size: 1.05rem;
+                color: #4c1d95;
+                font-variant-numeric: tabular-nums;
+            }
+            .sd-cells-wrap {
+                border: 1px solid #ece8f8;
+                border-radius: 14px;
+                background: #fff;
+            }
+            .sd-cells {
+                width: 100%;
+                min-width: 620px;
+                border-collapse: separate;
+                border-spacing: 0;
+                font-size: 0.9rem;
+            }
+            .sd-cells th,
+            .sd-cells td {
+                padding: 0.65rem 0.9rem;
+                border-bottom: 1px solid #f1eefa;
+                vertical-align: middle;
+            }
+            .sd-cells tr:last-child td {
+                border-bottom: 0;
+            }
+            .sd-cells thead th {
+                font-size: 0.76rem;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                background: #f7f4ff;
+                color: #5b4b8a;
+                white-space: nowrap;
+            }
+            .sd-cells tr.is-lack td {
+                background: #fff5f6;
+            }
+            .sd-num {
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                color: #0f172a;
+            }
+            .sd-sub {
+                display: block;
+                font-size: 0.78rem;
+                color: #64748b;
+            }
+            .sd-code {
+                display: inline-block;
+                padding: 0.15rem 0.55rem;
+                border-radius: 8px;
+                background: #ede9fe;
+                color: #5b21b6;
+                font-size: 0.78rem;
+                font-weight: 700;
+            }
+            .sd-chip {
+                padding: 0.15rem 0.55rem;
+                border-radius: 8px;
+                font-size: 0.76rem;
+                font-weight: 700;
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+            }
+            .sd-chip.lv-DE {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .sd-chip.lv-TRUNG_BINH {
+                background: #ffedd5;
+                color: #9a3412;
+            }
+            .sd-chip.lv-KHO {
+                background: #ffe4e6;
+                color: #9f1239;
+            }
+            .sd-reuse { margin: 0.75rem 0 1rem; border: 1px solid rgba(15, 118, 110, 0.18); border-radius: 14px; background: #fff; padding: 0.75rem 1rem; }
+            .sd-reuse summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+            .sd-reuse summary::-webkit-details-marker { display: none; }
+            .sd-reuse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.6rem; margin: 0.75rem 0; }
+            .sd-reuse-grid > div { border-radius: 10px; background: rgba(240, 253, 250, 0.7); padding: 0.45rem 0.7rem; }
+            .sd-reuse-grid span { display: block; font-size: 0.75rem; color: #64748b; }
+            .sd-reuse-grid strong { font-size: 1.15rem; }
+            .sd-reuse table { width: 100%; font-size: 0.88rem; margin-top: 0.35rem; }
+            .sd-reuse th { font-size: 0.72rem; text-transform: uppercase; color: #64748b; font-weight: 600; padding: 0.3rem 0.4rem; border-bottom: 1px solid #e2e8f0; }
+            .sd-reuse td { padding: 0.35rem 0.4rem; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+            .sd-reuse .num { text-align: right; white-space: nowrap; }
+            .sd-reuse h4 { font-size: 0.85rem; font-weight: 700; margin: 0.75rem 0 0.2rem; }
+            .sd-reused-tag { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.74rem; font-weight: 600; color: #b45309; background: #fef3c7; border-radius: 999px; padding: 0.05rem 0.5rem; }
+            .sd-flag {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                font-size: 0.82rem;
+                font-weight: 700;
+            }
+            .sd-flag.is-ok {
+                color: #047857;
+            }
+            .sd-flag.is-warn {
+                color: #b45309;
+            }
+            .sd-flag.is-bad {
+                color: #be123c;
+            }
+            .sd-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.3rem 0.75rem;
+                border-radius: 999px;
+                font-size: 0.78rem;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+            .sd-badge::before {
+                content: "";
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+            .sd-badge.st-ready {
+                background: #e0e7ff;
+                color: #3730a3;
+            }
+            .sd-badge.st-approved {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .sd-badge.st-draft {
+                background: #fef3c7;
+                color: #92400e;
+            }
+            .sd-badge.st-archived {
+                background: #e2e8f0;
+                color: #475569;
+            }
+            .sd-check {
+                margin-bottom: 1rem;
+                padding: 1rem 1.1rem;
+                border-radius: 14px;
+                font-size: 0.9rem;
+            }
+            .sd-check.is-bad {
+                border: 1px solid #fecdd3;
+                background: #fff1f2;
+                color: #9f1239;
+            }
+            .sd-check ul {
+                margin: 0.5rem 0;
+                padding-left: 1.2rem;
+            }
+
+            /* Cấu hình */
+            .sd-switches {
+                display: grid;
+                gap: 0.6rem;
+            }
+            .sd-switches .form-check {
+                padding: 0.7rem 0.9rem 0.7rem 3.2rem;
+                border: 1px solid #ece8f8;
+                border-radius: 12px;
+                background: #fff;
+            }
+            .sd-switches .form-check-input {
+                width: 2.2em;
+                height: 1.2em;
+                margin-left: -2.6rem;
+                cursor: pointer;
+            }
+            .sd-switches .form-check-input:checked {
+                background-color: #8b5cf6;
+                border-color: #8b5cf6;
+            }
+            .sd-switches label {
+                font-weight: 600;
+                font-size: 0.9rem;
+                color: #0f172a;
+                cursor: pointer;
+            }
+            .sd-switches small {
+                display: block;
+                font-weight: 400;
+                font-size: 0.8rem;
+                color: #64748b;
+            }
+            .sd-hint {
+                margin-top: 0.4rem;
+                font-size: 0.82rem;
+                color: #64748b;
+            }
+            .sd-hint.is-warn {
+                color: #b45309;
+            }
+            .sd-actions {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.6rem;
+                margin-top: 1.25rem;
+                padding-top: 1.1rem;
+                border-top: 1px dashed #e6e1f5;
+            }
+            .sd-btn {
+                border: 1px solid #e2ddf3;
+                border-radius: 12px;
+                background: #fff;
+                padding: 0.6rem 1.1rem;
+                font-weight: 600;
+                font-size: 0.92rem;
+                color: #475569;
+                transition:
+                    transform 0.15s ease,
+                    background 0.15s ease,
+                    border-color 0.15s ease,
+                    color 0.15s ease;
+            }
+            .sd-btn:hover:not(:disabled) {
+                transform: translateY(-1px);
+                background: #f5f0ff;
+                border-color: #c4b5fd;
+                color: #6d28d9;
+            }
+            .sd-btn.is-danger:hover:not(:disabled) {
+                background: #fff1f2;
+                border-color: #fecdd3;
+                color: #be123c;
+            }
+            .sd-btn:disabled {
+                opacity: 0.55;
+            }
+
+            /* Xem trước */
+            #previewPanel {
+                scroll-margin-top: 90px;
+            }
+            .sd-tabs {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.4rem;
+                margin-bottom: 0.9rem;
+            }
+            .sd-tab {
+                padding: 0.4rem 0.95rem;
+                border: 1px solid #e2ddf3;
+                border-radius: 999px;
+                background: #fff;
+                font-size: 0.86rem;
+                font-weight: 700;
+                color: #5b4b8a;
+            }
+            .sd-tab.is-active {
+                border-color: transparent;
+                background: linear-gradient(135deg, #c7d2fe, #fbcfe8);
+                color: #4c1d95;
+            }
+            .sd-exam-bar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                padding: 0.75rem 1rem;
+                margin-bottom: 0.9rem;
+                border: 1px solid #ece5fc;
+                border-radius: 14px;
+                background: linear-gradient(135deg, #f8f6ff, #fdf5fb);
+            }
+            .sd-exam-summary {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.9rem;
+                color: #334155;
+            }
+            .sd-qlist {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+            .sd-q {
+                padding: 0.9rem 1rem;
+                margin-bottom: 0.6rem;
+                border: 1px solid #ece8f8;
+                border-radius: 14px;
+                background: #fff;
+            }
+            .sd-q-head {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.45rem;
+                margin-bottom: 0.45rem;
+            }
+            .sd-q-no {
+                font-weight: 800;
+                color: #4c1d95;
+            }
+            .sd-q-meta {
+                font-size: 0.78rem;
+                color: #64748b;
+            }
+            .sd-q-shared {
+                font-size: 0.76rem;
+                font-weight: 700;
+                color: #b45309;
+            }
+            .sd-swap {
+                margin-left: auto;
+                padding: 0.25rem 0.7rem;
+                border: 1px solid #e2ddf3;
+                border-radius: 9px;
+                background: #fff;
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: #6d28d9;
+            }
+            .sd-swap:hover:not(:disabled) {
+                background: #f5f0ff;
+                border-color: #c4b5fd;
+            }
+            .sd-q-text {
+                color: #0f172a;
+                font-size: 0.95rem;
+                line-height: 1.55;
+                white-space: pre-wrap;
+            }
+            .sd-opts {
+                margin: 0.5rem 0 0;
+                padding: 0;
+                list-style: none;
+                font-size: 0.92rem;
+                color: #1e293b;
+            }
+            .sd-opts li {
+                padding: 0.3rem 0.6rem;
+                border-radius: 8px;
+            }
+            .sd-opts li.is-correct {
+                background: #ecfdf5;
+                color: #065f46;
+                font-weight: 600;
+            }
+            .sd-match {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+            .sd-tf {
+                margin-left: 0.4rem;
+                padding: 0.05rem 0.5rem;
+                border-radius: 999px;
+                font-size: 0.76rem;
+                font-weight: 700;
+            }
+            .sd-tf.is-true {
+                background: #d1fae5;
+                color: #065f46;
+            }
+            .sd-tf.is-false {
+                background: #ffe4e6;
+                color: #9f1239;
+            }
+            .sd-key {
+                margin-top: 0.5rem;
+                padding: 0.4rem 0.7rem;
+                border-radius: 8px;
+                background: #ecfdf5;
+                color: #065f46;
+                font-size: 0.88rem;
+                font-weight: 600;
+            }
+
+            @media (max-width: 991.98px) {
+                .sd-facts {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+            @media (max-width: 575.98px) {
+                .sd-body {
+                    padding: 1rem;
+                }
+                .sd-match {
+                    grid-template-columns: 1fr;
+                }
+                .sd-swap {
+                    margin-left: 0;
+                }
+            }
+
+            /* ===== Bố cục gọn: 3 bước trên một cột ===== */
+            .sd-name {
+                max-width: 560px;
+            }
+            .sd-source {
+                display: inline-flex;
+                gap: 4px;
+                margin-top: 14px;
+                padding: 4px;
+                border-radius: 12px;
+                background: #f1f5f4;
+            }
+            .sd-source label {
+                margin: 0;
+            }
+            .sd-source input {
+                position: absolute;
+                opacity: 0;
+            }
+            .sd-source span {
+                display: block;
+                padding: 6px 14px;
+                border-radius: 9px;
+                font-size: 0.88rem;
+                font-weight: 600;
+                color: #4b5f5b;
+                cursor: pointer;
+            }
+            .sd-source input:checked + span {
+                background: #fff;
+                color: #0f766e;
+                box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+            }
+            .sd-source input:focus-visible + span {
+                outline: 2px solid #0f766e;
+            }
+            .sd-matrix-head {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                margin-bottom: 8px;
+            }
+            .sd-link-btn {
+                border: 0;
+                background: none;
+                padding: 0;
+                color: #0f766e;
+                font-size: 0.9rem;
+                font-weight: 600;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+            .sd-mode {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+            .sd-mode label {
+                margin: 0;
+            }
+            .sd-mode input {
+                position: absolute;
+                opacity: 0;
+            }
+            .sd-mode span {
+                display: block;
+                height: 100%;
+                padding: 0.75rem 0.9rem;
+                border: 1.5px solid #e2e8f0;
+                border-radius: 14px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+            .sd-mode span small {
+                display: block;
+                font-weight: 400;
+                color: #64748b;
+                margin-top: 0.15rem;
+            }
+            .sd-mode input:checked + span {
+                border-color: #2a9d8f;
+                background: #eefaf7;
+                color: #0f5f56;
+            }
+            .sd-mode input:focus-visible + span {
+                outline: 2px solid #2a9d8f;
+                outline-offset: 2px;
+            }
+            .sd-ratio {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.35rem;
+            }
+            .sd-ratio button {
+                padding: 0.45rem 0.7rem;
+                border: 1px solid #cbd5e1;
+                border-radius: 10px;
+                background: #fff;
+                font-weight: 600;
+                font-size: 0.9rem;
+                color: #334155;
+            }
+            .sd-ratio button.is-active {
+                border-color: #2a9d8f;
+                background: #e6f7f4;
+                color: #0f5f56;
+            }
+            .sd-ratio-custom {
+                display: flex;
+                gap: 0.6rem;
+                margin-top: 0.5rem;
+                font-size: 0.9rem;
+            }
+            .sd-ratio-custom input {
+                width: 64px;
+                margin: 0 0.2rem;
+                padding: 0.3rem 0.4rem;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                text-align: center;
+            }
+            @media (max-width: 575.98px) {
+                .sd-mode {
+                    grid-template-columns: 1fr;
+                }
+            }
+            .sd-cell-input {
+                width: 64px;
+                padding: 0.3rem 0.35rem;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                text-align: center;
+                font-weight: 700;
+            }
+            .sd-cell-input:focus {
+                outline: 2px solid #2a9d8f;
+                outline-offset: 0;
+            }
+            .sd-cell-input.is-bad {
+                border-color: #e11d48;
+                background: #fff1f2;
+                color: #9f1239;
+            }
+            .sd-wrap .d-none {
+                display: none !important;
+            }
+            .sd-wrap {
+                max-width: 980px;
+                margin: 0 auto;
+            }
+            .sd-top {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 0.75rem;
+                margin-bottom: 1.25rem;
+            }
+            .sd-top h1 {
+                margin: 0;
+                font-size: 1.6rem;
+                font-weight: 800;
+            }
+            .sd-top p {
+                margin: 0.25rem 0 0;
+                color: #64748b;
+            }
+            .sd-card {
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                border-radius: 18px;
+                padding: 1.25rem 1.4rem;
+                margin-bottom: 1.25rem;
+                box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+            }
+            .sd-card-title {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                margin: 0 0 0.9rem;
+                font-size: 1.05rem;
+                font-weight: 800;
+            }
+            .sd-num-badge {
+                display: inline-grid;
+                place-items: center;
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: #2a9d8f;
+                color: #fff;
+                font-size: 0.85rem;
+            }
+            .sd-field + .sd-field {
+                margin-top: 1.1rem;
+            }
+            .sd-select {
+                font-size: 1rem;
+                padding: 0.65rem 0.9rem;
+                border-radius: 12px;
+            }
+            .sd-summary {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.45rem;
+                margin-top: 0.75rem;
+            }
+            .sd-pill {
+                padding: 0.3rem 0.75rem;
+                border-radius: 999px;
+                background: #f1f5f9;
+                font-size: 0.88rem;
+                color: #334155;
+            }
+            .sd-pill b {
+                color: #0f172a;
+            }
+            .sd-status {
+                display: flex;
+                gap: 0.6rem;
+                align-items: flex-start;
+                margin-top: 0.75rem;
+                padding: 0.7rem 0.9rem;
+                border-radius: 12px;
+                font-size: 0.93rem;
+            }
+            .sd-status.is-ok {
+                background: #ecfdf5;
+                color: #065f46;
+            }
+            .sd-status.is-bad {
+                background: #fff1f2;
+                color: #9f1239;
+            }
+            .sd-status ul {
+                margin: 0.3rem 0 0;
+                padding-left: 1.1rem;
+            }
+            .sd-details {
+                margin-top: 0.6rem;
+            }
+            .sd-details > summary {
+                cursor: pointer;
+                color: #0f766e;
+                font-weight: 600;
+                font-size: 0.9rem;
+                list-style: none;
+            }
+            .sd-details > summary::before {
+                content: "▸ ";
+            }
+            .sd-details[open] > summary::before {
+                content: "▾ ";
+            }
+            .sd-details > div {
+                margin-top: 0.6rem;
+            }
+            .sd-stepper {
+                display: inline-flex;
+                align-items: stretch;
+                border: 1px solid #cbd5e1;
+                border-radius: 12px;
+                overflow: hidden;
+            }
+            .sd-stepper button {
+                width: 44px;
+                border: 0;
+                background: #f8fafc;
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: #0f766e;
+            }
+            .sd-stepper button:hover:not(:disabled) {
+                background: #e6f7f4;
+            }
+            .sd-stepper input {
+                width: 70px;
+                border: 0;
+                border-left: 1px solid #e2e8f0;
+                border-right: 1px solid #e2e8f0;
+                text-align: center;
+                font-size: 1.1rem;
+                font-weight: 700;
+            }
+            .sd-stepper input:focus {
+                outline: 2px solid #2a9d8f;
+                outline-offset: -2px;
+            }
+            .sd-big-btn {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 0.5rem;
+                width: 100%;
+                margin-top: 1.25rem;
+                padding: 0.8rem 1rem;
+                font-size: 1.05rem;
+                font-weight: 700;
+                border-radius: 14px;
+            }
+            .sd-preview-head {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.6rem;
+            }
+            .sd-preview-head .sd-card-title {
+                margin: 0;
+            }
+            .sd-footer {
+                position: sticky;
+                bottom: 0;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.6rem;
+                margin: 1rem -1.4rem -1.25rem;
+                padding: 0.9rem 1.4rem;
+                background: rgba(255, 255, 255, 0.96);
+                border-top: 1px solid #e2e8f0;
+                border-radius: 0 0 18px 18px;
+            }
+            .sd-done {
+                text-align: center;
+                padding: 1.75rem 1.4rem;
+            }
+            .sd-done > i {
+                font-size: 2.6rem;
+                color: #16a34a;
+            }
+            .sd-done h2 {
+                margin: 0.4rem 0;
+                font-size: 1.3rem;
+                font-weight: 800;
+            }
+            .sd-done .sd-codes {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.4rem;
+                margin: 0.9rem 0 1.2rem;
+            }
+            .sd-done .sd-codes a {
+                padding: 0.35rem 0.8rem;
+                border-radius: 10px;
+                background: #f1f5f9;
+                font-weight: 700;
+                text-decoration: none;
+                color: #0f172a;
+            }
+            .sd-done .sd-codes a:hover {
+                background: #e6f7f4;
+            }
+            .sd-done-actions {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.6rem;
+            }
+
+            /* ===== Cỡ chữ / bề rộng lớn hơn cho dễ đọc ===== */
+            .sd-wrap {
+                max-width: 1240px;
+                font-size: 1rem;
+            }
+            html body[data-layout="lms"] .sd-top h1 {
+                font-size: 1.7rem;
+            }
+            html body[data-layout="lms"] .sd-top p {
+                font-size: 1rem;
+            }
+            html body[data-layout="lms"] .sd-top {
+                padding: 22px 28px;
+            }
+            .sd-card {
+                padding: 28px 30px !important;
+            }
+            .sd-mode span {
+                padding: 1rem 1.2rem;
+                font-size: 1.08rem;
+            }
+            .sd-mode span small {
+                margin-top: 3px;
+                font-size: 0.88rem;
+            }
+            .sd-wrap .form-label {
+                font-size: 0.98rem;
+                font-weight: 600;
+                color: #2b3d3a;
+            }
+            .sd-wrap .sd-select,
+            .sd-wrap .form-control,
+            .sd-wrap .form-select {
+                min-height: 50px;
+                font-size: 1.02rem;
+            }
+            .sd-ratio button {
+                min-height: 46px;
+                padding: 0 16px;
+                font-size: 0.98rem;
+            }
+            .sd-source span {
+                padding: 8px 18px;
+                font-size: 0.98rem;
+            }
+            .sd-summary,
+            .sd-pill,
+            .sd-hint,
+            .sd-status {
+                font-size: 0.98rem;
+            }
+            .sd-card-title {
+                font-size: 1.18rem !important;
+            }
+            .sd-name {
+                max-width: 640px;
+            }
+        </style>
+        <link rel="stylesheet" href="/css/lms.css?v=12" />
+        <link rel="stylesheet" href="/css/theme-ngoc.css?v=5" />
+        <link rel="stylesheet" href="/css/theme-gon.css?v=8" />
+        <link rel="stylesheet" href="/css/quizmatrix.css?v=14" />
+        <style>
+            /* Chọn loại kỳ thi */
+            .sd-kind { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+            .sd-kind button {
+                display: flex; align-items: center; gap: 10px; text-align: left;
+                padding: 10px 12px; border-radius: 12px; border: 1px solid #d6e6e2;
+                background: #fff; color: #2b4a46; font-weight: 600; font-size: 14px; line-height: 1.25;
+            }
+            .sd-kind button i { font-size: 20px; color: #7aa39c; }
+            .sd-kind button small { display: block; font-weight: 400; font-size: 12px; color: #6b8580; margin-top: 2px; }
+            .sd-kind button.is-active { border-color: var(--qm-teal, #0f766e); background: var(--qm-teal-50, #e7f4f1); color: var(--qm-teal-dark, #0b4f49); box-shadow: inset 0 0 0 1px var(--qm-teal, #0f766e); }
+            .sd-kind button.is-active i { color: var(--qm-teal, #0f766e); }
+            #midBox { margin-bottom: 14px; }
+            .sd-mid-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+            .sd-mid-table td { vertical-align: middle; }
+            .sd-mid-table tr.is-off td:not(:first-child) { opacity: 0.45; }
+            .sd-mid-table .num { width: 92px; }
+            .sd-mid-table input[type="number"] { width: 74px; margin-left: auto; text-align: right; padding: 4px 8px; }
+            .sd-mid-table .sd-have { display: block; font-size: 11.5px; color: var(--qm-muted, #6b8580); margin-top: 2px; text-align: right; }
+            .sd-mid-table .sd-have.is-bad { color: #b42318; font-weight: 600; }
+            .sd-mid-table label { cursor: pointer; margin: 0; }
+            .sd-layout:has(> #midBuilder:not(.d-none)) > #sdIdle { display: none; }
+
+            /* Bố cục từ trên xuống: các bước xếp chồng, mỗi bước một thẻ rộng hết trang */
+            .sd-layout { grid-template-columns: minmax(0, 1fr) !important; gap: 18px; }
+            .sd-layout > #setupCard { position: static !important; }
+            .sd-stephead { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px; width: 100%; font-size: 18px; font-weight: 700; color: var(--qm-ink, #12312d); margin: 0 0 16px; }
+            .sd-stephead .sd-step-no { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--qm-teal, #0f766e); color: #fff; font-size: 14px; flex: none; position: static; }
+            .sd-stephead .sd-step-text { flex: 1 1 auto; display: inline; position: static; width: auto; height: auto; background: none; color: inherit; font-size: inherit; }
+            .sd-sub-title { font-size: 14px; font-weight: 700; color: var(--qm-ink, #12312d); margin: 0 0 8px; }
+            .sd-kind { max-width: 640px; }
+            .sd-pick-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 20px; align-items: start; }
+            .sd-pick-row:has(> #midBox:not(.d-none)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+            .sd-pick-row:not(:has(> #midBox:not(.d-none))) > #matrixBox { max-width: 760px; }
+            .sd-pick-row #midBox { margin-bottom: 0; }
+            #matrixInfo:not(:empty) { margin-top: 12px; }
+            .sd-config-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+            .sd-config-grid > div > .sd-sub-title ~ .sd-sub-title,
+            .sd-config-grid .sd-stepper { margin-top: 0; }
+            .sd-config-grid .sd-name { margin-bottom: 18px; }
+            .sd-config-grid .sd-types { margin: 0; }
+            .sd-config-grid .sd-details { margin-top: 0; }
+            .sd-type-final { padding: 12px 14px; border-radius: 12px; background: #f1f8f6; border: 1px solid #d6e9e4; }
+            .sd-type-final p { color: var(--qm-ink, #12312d); margin-bottom: 4px !important; }
+            .sd-type-final small { display: block; line-height: 1.4; }
+            .sd-config-foot { display: flex; justify-content: flex-end; border-top: 1px solid var(--qm-line, #e2ece9); margin-top: 20px; padding-top: 16px; }
+            .sd-config-foot .sd-big-btn { width: auto; min-width: 220px; margin: 0; }
+            @media (max-width: 991.98px) {
+                .sd-config-grid, .sd-pick-row:has(> #midBox:not(.d-none)) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+                .sd-config-foot .sd-big-btn { width: 100%; }
+            }
+        </style>
+    </head>
+    <body data-layout="lms">
+        <div class="app-shell">
+            <div id="sidebar-container"></div>
+            <main class="main-area">
+                <div id="header-container"></div>
+                <div class="page-content container-fluid px-3 px-lg-4 py-4">
+                    <div class="sd-wrap">
+                        <div class="sd-top">
+                            <div>
+                                <h1>Sinh đề</h1>
+                            </div>
+                        </div>
+
+                        <div id="pageMessage" class="alert d-none" role="alert"></div>
+
+                        <div class="sd-layout">
+                        <!-- BƯỚC 1 + 2: CHỌN MA TRẬN VÀ SỐ MÃ ĐỀ -->
+                        <section class="sd-card" id="setupCard">
+                            <h2 class="sd-stephead"><b class="sd-step-no">1</b><span class="sd-step-text">Chọn kỳ thi và ma trận</span></h2>
+                            <!-- Loại kỳ thi: cuối kỳ dùng ma trận của khoa, giữa kỳ giảng viên tự lập -->
+                            <div class="sd-kind" id="kindTabs" role="tablist" aria-label="Loại kỳ thi">
+                                <button type="button" role="tab" class="is-active" data-kind="CUOI_KY" aria-selected="true">
+                                    <i class="bi bi-mortarboard"></i><span>Thi kết thúc học phần<small>Ma trận của khoa</small></span>
+                                </button>
+                                <button type="button" role="tab" data-kind="GIUA_KY" aria-selected="false">
+                                    <i class="bi bi-ui-checks-grid"></i><span>Thi giữa kỳ<small>Tự chọn chương, số câu</small></span>
+                                </button>
+                            </div>
+
+                            <div class="sd-field sd-pick-row">
+                                <!-- Thi giữa kỳ: chọn học phần, rồi chọn hoặc tự lập ma trận -->
+                                <div id="midBox" class="d-none">
+                                    <label for="midCourse" class="form-label">Học phần</label>
+                                    <select class="form-select sd-select" id="midCourse">
+                                        <option value="">Đang tải...</option>
+                                    </select>
+                                </div>
+                                <!-- Ma trận đề do quản trị viên import theo mẫu của khoa -->
+                                <div id="matrixBox">
+                                    <label for="matrixSelect" class="form-label" id="matrixLabel">Ma trận đề thi của khoa</label>
+                                    <select class="form-select sd-select" id="matrixSelect">
+                                        <option value="">Đang tải...</option>
+                                    </select>
+                                    <div class="sd-mid-actions d-none" id="midActions">
+                                        <button type="button" class="btn btn-sm btn-primary catalog-primary" id="midNew"><i class="bi bi-plus-lg"></i> Thiết lập ma trận mới</button>
+                                        <button type="button" class="btn btn-sm btn-light" id="midEdit" disabled><i class="bi bi-pencil"></i> Sửa</button>
+                                        <button type="button" class="btn btn-sm btn-light text-danger" id="midDelete" disabled><i class="bi bi-trash"></i> Xoá</button>
+                                    </div>
+                                    <div id="matrixInfo"></div>
+                                </div>
+                            </div>
+
+                        </section>
+
+                        <!-- Thi giữa kỳ: giảng viên tích chương và nhập số câu theo mức độ -->
+                        <section class="sd-card d-none" id="midBuilder" aria-live="polite">
+                            <div class="sd-preview-head">
+                                <h2 class="sd-card-title" id="midTitle">Thiết lập ma trận thi giữa kỳ</h2>
+                                <span class="sd-pill" id="midCourseName"></span>
+                            </div>
+                            <div class="row g-3 mt-1">
+                                <div class="col-12 col-md-8">
+                                    <label class="form-label" for="midName">Tên ma trận</label>
+                                    <input class="form-control" id="midName" maxlength="255" placeholder="VD: Giữa kỳ – Chương 1 đến 3" />
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label" for="midMinutes">Thời gian (phút)</label>
+                                    <input class="form-control" id="midMinutes" type="number" min="5" max="300" step="5" value="45" inputmode="numeric" />
+                                </div>
+                            </div>
+                            <p class="sd-hint mt-3 mb-2">Tích các chương thi giữa kỳ, nhập số câu Dễ / Trung bình / Khó của từng chương.</p>
+                            <div class="table-responsive">
+                                <table class="sd-idle-table sd-mid-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 36px"><input class="form-check-input" type="checkbox" id="midAll" aria-label="Chọn tất cả chương" /></th>
+                                            <th>Chương</th>
+                                            <th class="num">Dễ</th>
+                                            <th class="num">TB</th>
+                                            <th class="num">Khó</th>
+                                            <th class="num">Tổng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="midRows"></tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td></td>
+                                            <td>Tổng cộng</td>
+                                            <td class="num" id="midSumDE">0</td>
+                                            <td class="num" id="midSumTRUNG_BINH">0</td>
+                                            <td class="num" id="midSumKHO">0</td>
+                                            <td class="num" id="midSum">0</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div id="midError" class="sd-status is-bad d-none mt-3"></div>
+                            <div class="sd-footer">
+                                <button type="button" class="btn btn-light" id="midCancel">Huỷ</button>
+                                <button type="button" class="btn btn-primary catalog-primary px-4" id="midSave">
+                                    <i class="bi bi-check2"></i> Lưu ma trận
+                                </button>
+                            </div>
+                        </section>
+
+                        <section class="sd-card" id="sdIdle" aria-live="polite">
+                            <h2 class="sd-card-title">Cấu trúc đề theo ma trận</h2>
+                            <div id="sdIdleBody"></div>
+                        </section>
+
+                        <!-- BƯỚC 2: THIẾT LẬP ĐỀ -->
+                        <section class="sd-card d-none" id="configBox">
+                            <h2 class="sd-stephead"><b class="sd-step-no">2</b><span class="sd-step-text">Thiết lập đề</span></h2>
+                            <div class="sd-config-grid">
+                                <div>
+                                <h3 class="sd-sub-title">
+                                    <label for="examName" class="m-0" id="examNameLabel">Tên đề thi</label>
+                                </h3>
+                                <input class="form-control sd-select sd-name" id="examName" maxlength="200" list="examNameHints" autocomplete="off" placeholder="VD: Thi kết thúc học phần – Học kỳ 1" />
+                                <datalist id="examNameHints"></datalist>
+
+                                <h3 class="sd-sub-title">
+                                    <label for="examCount" class="m-0">Số mã đề hoán vị (ngoài đề gốc)</label>
+                                </h3>
+                                <div class="sd-stepper">
+                                    <button type="button" id="countMinus" aria-label="Bớt một mã đề">−</button>
+                                    <input id="examCount" type="number" min="1" max="50" step="1" value="2" inputmode="numeric" />
+                                    <button type="button" id="countPlus" aria-label="Thêm một mã đề">+</button>
+                                </div>
+                                <div class="sd-hint" id="countHint"></div>
+
+                                </div>
+                                <div>
+                                <div class="sd-type-final" id="typeFinalNote">
+                                    <h3 class="sd-sub-title">Loại hình câu hỏi</h3>
+                                    <p class="mb-0"><i class="bi bi-ui-radios"></i> <b>Trắc nghiệm nhiều lựa chọn</b> (A, B, C, D)</p>
+                                    <small class="text-secondary">Đề thi kết thúc học phần theo mẫu ĐGMH_BM 6. Đề giữa kỳ được thêm Đúng – Sai, Ghép hợp, Điền khuyết.</small>
+                                </div>
+                                <fieldset class="sd-types d-none" id="typeBox">
+                                    <legend class="sd-sub-title">Loại hình câu hỏi</legend>
+                                    <div class="sd-type-list" id="typeList">
+                                        <label class="sd-type"><input type="checkbox" value="NHIEU_LUA_CHON" checked /> <span>I. Nhiều lựa chọn</span> <small data-type-count="NHIEU_LUA_CHON"></small></label>
+                                        <label class="sd-type"><input type="checkbox" value="DUNG_SAI" /> <span>II. Đúng – Sai</span> <small data-type-count="DUNG_SAI"></small></label>
+                                        <label class="sd-type"><input type="checkbox" value="GHEP_HOP" /> <span>III. Ghép hợp</span> <small data-type-count="GHEP_HOP"></small></label>
+                                        <label class="sd-type"><input type="checkbox" value="DIEN_KHUYET" /> <span>IV. Điền khuyết</span> <small data-type-count="DIEN_KHUYET"></small></label>
+                                    </div>
+                                </fieldset>
+
+                                </div>
+                                <div>
+                                <details class="sd-details" open>
+                                    <summary>Tùy chọn trộn đề <span class="text-secondary fw-normal" id="optSummary">(đang bật cả 3)</span></summary>
+                                    <div class="sd-switches">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch" id="optShuffleQ" checked />
+                                            <label for="optShuffleQ">Trộn thứ tự câu hỏi</label>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch" id="optShuffleO" checked />
+                                            <label for="optShuffleO">Trộn thứ tự phương án A, B, C, D</label>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch" id="optLessUsed" checked />
+                                            <label for="optLessUsed">Ưu tiên câu ít được dùng</label>
+                                        </div>
+                                    </div>
+                                </details>
+
+                                </div>
+                            </div>
+                            <div class="sd-config-foot">
+                                <button type="button" class="btn btn-primary catalog-primary sd-big-btn" id="generateBtn" disabled>
+                                    <i class="bi bi-magic"></i> Sinh đề
+                                </button>
+                                                        </div>
+                        </section>
+
+                        <!-- BƯỚC 3: KIỂM TRA VÀ LƯU -->
+                        <section class="sd-card d-none" id="previewPanel">
+                            <div class="sd-preview-head">
+                                <h2 class="sd-stephead"><b class="sd-step-no">3</b><span class="sd-step-text">Xem trước, duyệt và lưu</span></h2>
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="showAnswers" checked />
+                                    <label class="form-check-label small fw-semibold" for="showAnswers">Hiện đáp án</label>
+                                </div>
+                            </div>
+                            <div class="sd-tabs mt-3" id="examTabs" role="tablist" aria-label="Các mã đề"></div>
+                            <div class="sd-exam-summary" id="examSummary"></div>
+                            <!-- Thống kê câu trùng với các đề đã duyệt trước -->
+                            <details class="sd-reuse" id="reuseBox"></details>
+                            <ol class="sd-qlist" id="questionList"></ol>
+                            <div class="sd-footer">
+                                <button type="button" class="btn btn-light" id="regenBtn">
+                                    <i class="bi bi-arrow-repeat"></i> Sinh lại
+                                </button>
+                                <button type="button" class="btn btn-primary catalog-primary px-4" id="saveBtn">
+                                    <i class="bi bi-cloud-check"></i> Lưu đề
+                                </button>
+                            </div>
+                        </section>
+
+                        <section class="sd-card sd-done d-none" id="doneCard" aria-live="polite">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <h2 id="doneTitle">Đã duyệt đề</h2>
+                            <div class="sd-codes" id="doneCodes"></div>
+                            <div class="sd-done-actions">
+                                <a class="btn btn-primary catalog-primary" id="donePrint" href="/dethi.html"
+                                    ><i class="bi bi-printer"></i> Xem và in đề</a
+                                >
+                                <button type="button" class="btn btn-light" id="doneAgain">
+                                    <i class="bi bi-plus-lg"></i> Sinh thêm đề
+                                </button>
+                            </div>
+                        </section>
+
+
+
+                        <!-- Trước khi sinh: cấu trúc đề theo ma trận đã chọn -->
+                        </div>
+
+                        <!-- ĐÃ LƯU -->
+                    </div>
+                </div>
+                <div id="footer-container"></div>
+            </main>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/layout.js?v=14"></script>
+        <script src="/js/sinhde.js?v=27"></script>
+    </body>
+</html>

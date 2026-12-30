@@ -1,0 +1,87 @@
+<header class="lms-nav">
+    <div class="lms-nav-inner">
+        <button
+            class="lms-icon-btn lms-menu-btn"
+            id="menuToggle"
+            aria-label="Mở menu"
+            aria-controls="lmsLinks"
+            aria-expanded="false"
+            type="button"
+        >
+            <i class="bi bi-list"></i>
+        </button>
+
+        <a class="lms-brand" href="/">
+            <span class="lms-brand-mark">
+                <i class="bi bi-mortarboard-fill"></i>
+            </span>
+            <span>
+                <strong>QuizMatrix</strong>
+                <small>Ngân hàng câu hỏi &amp; sinh đề</small>
+            </span>
+        </a>
+
+        <nav class="lms-links" id="lmsLinks" aria-label="Điều hướng chính">
+            <a class="lms-link" href="/">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Tổng quan</span>
+            </a>
+            <a class="lms-link" href="/hocphan.html">
+                <i class="bi bi-journal-bookmark"></i>
+                <span>Học phần</span>
+            </a>
+            <a class="lms-link" href="/questions.html">
+                <i class="bi bi-journal-text"></i>
+                <span>Ngân hàng câu hỏi</span>
+            </a>
+            <a class="lms-link" href="/matrande.html">
+                <i class="bi bi-columns-gap"></i>
+                <span>Ma trận đề</span>
+            </a>
+            <a class="lms-link" href="/sinhde.html">
+                <i class="bi bi-magic"></i>
+                <span>Sinh đề</span>
+            </a>
+            <a class="lms-link" href="/dethi.html">
+                <i class="bi bi-file-earmark-check"></i>
+                <span>Đề đã duyệt</span>
+            </a>
+        </nav>
+
+        <div class="lms-tools">
+            <div class="dropdown">
+                <button
+                    class="lms-user"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    aria-label="Tài khoản"
+                >
+                    <span class="lms-avatar" data-user-initials>…</span>
+                    <span>
+                        <strong data-user-name>Đang tải…</strong>
+                        <small data-user-role></small>
+                    </span>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end lms-user-menu">
+                    <li class="lms-user-card">
+                        <strong data-user-name></strong>
+                        <small data-user-email></small>
+                    </li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li>
+                        <a class="dropdown-item" href="/doi-mat-khau.html">
+                            <i class="bi bi-key"></i> Đổi mật khẩu
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#" data-action="logout">
+                            <i class="bi bi-box-arrow-right"></i> Đăng xuất
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,543 @@
+/* auth.css — Trang đăng nhập / đổi mật khẩu (tông xanh ngọc · hồng đào pastel) */
+:root {
+    --ng-ink: #134e4a;
+    --ng-ink-soft: #3f6b66;
+    --ng-muted: #6b8a86;
+    --ng-teal: #0f766e;
+    --ng-teal-hover: #0d6560;
+    --ng-mint-50: #f1fbf8;
+    --ng-mint-100: #dcf5ee;
+    --ng-mint-200: #bfeadf;
+    --ng-mint-300: #96dbcb;
+    --ng-mint-500: #2fb3a1;
+    --ng-peach-100: #ffe5de;
+    --ng-peach-200: #ffd0c4;
+    --ng-peach-300: #fbb3a3;
+    --ng-coral: #e9786b;
+    --ng-coral-ink: #8a3426;
+    --ng-line: #d9ede8;
+}
+* {
+    box-sizing: border-box;
+}
+body.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    color: #2f4f4b;
+    background:
+        radial-gradient(720px 480px at -6% 6%, rgba(150, 219, 203, 0.45), transparent 70%),
+        radial-gradient(640px 460px at 106% 0%, rgba(255, 208, 196, 0.55), transparent 70%),
+        radial-gradient(700px 500px at 100% 100%, rgba(166, 216, 236, 0.35), transparent 70%),
+        #f5fbf9;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+}
+.auth-shell {
+    width: min(1040px, 100%);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    background: #fff;
+    border: 1px solid var(--ng-line);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(15, 118, 110, 0.45);
+}
+.auth-shell.is-narrow {
+    width: min(520px, 100%);
+    grid-template-columns: 1fr;
+}
+
+/* ---------- Panel giới thiệu ---------- */
+.auth-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 44px 40px;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(360px 260px at 85% 110%, rgba(255, 208, 196, 0.95), transparent 70%),
+        radial-gradient(320px 240px at 0% 0%, rgba(255, 255, 255, 0.8), transparent 70%),
+        linear-gradient(150deg, #c9efe5 0%, #d8f2f1 55%, #ffe6df 100%);
+    color: var(--ng-ink);
+}
+.auth-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(rgba(15, 118, 110, 0.13) 1px, transparent 1.6px) 0 0 / 18px 18px;
+    -webkit-mask-image: linear-gradient(200deg, #000 10%, transparent 60%);
+    mask-image: linear-gradient(200deg, #000 10%, transparent 60%);
+    pointer-events: none;
+}
+.auth-hero > * {
+    position: relative;
+}
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ng-ink);
+    text-decoration: none;
+}
+.auth-brand-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--ng-teal);
+    color: #fff;
+    font-size: 23px;
+    box-shadow: 0 10px 22px -10px rgba(15, 118, 110, 0.8);
+}
+.auth-brand strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+.auth-brand small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ng-muted);
+}
+.auth-hero h1 {
+    margin: auto 0 12px;
+    padding-top: 40px;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    text-wrap: balance;
+}
+.auth-hero h1 span {
+    color: var(--ng-coral);
+}
+.auth-hero > p {
+    margin: 0 0 26px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ng-ink-soft);
+    max-width: 42ch;
+}
+.auth-features {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.auth-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: 600;
+}
+.auth-features i {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 16px;
+}
+.auth-features li:nth-child(1) i { background: var(--ng-mint-200); color: var(--ng-ink); }
+.auth-features li:nth-child(2) i { background: #dcf0f8; color: #0b4a6a; }
+.auth-features li:nth-child(3) i { background: var(--ng-peach-200); color: var(--ng-coral-ink); }
+
+/* ---------- Form ---------- */
+.auth-card {
+    padding: 48px 44px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.auth-card .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--ng-mint-100);
+    color: var(--ng-teal);
+    font-size: 12px;
+    font-weight: 700;
+}
+.auth-card h2 {
+    margin: 14px 0 6px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ng-ink);
+}
+.auth-card .lead {
+    margin: 0 0 26px;
+    font-size: 14.5px;
+    color: var(--ng-muted);
+}
+.auth-field {
+    margin-bottom: 16px;
+}
+.auth-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ng-ink);
+}
+.auth-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.auth-input > i {
+    position: absolute;
+    left: 14px;
+    color: var(--ng-mint-500);
+    font-size: 17px;
+    pointer-events: none;
+}
+.auth-input input {
+    width: 100%;
+    height: 48px;
+    padding: 0 46px 0 44px;
+    border: 1.5px solid #d6e8e3;
+    border-radius: 13px;
+    background: #fbfefd;
+    font: inherit;
+    font-size: 15px;
+    color: var(--ng-ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.auth-input input:focus {
+    outline: 0;
+    border-color: var(--ng-mint-500);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(47, 179, 161, 0.16);
+}
+.auth-input input[aria-invalid="true"] {
+    border-color: var(--ng-coral);
+    box-shadow: 0 0 0 4px rgba(233, 120, 107, 0.14);
+}
+.auth-eye {
+    position: absolute;
+    right: 6px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ng-muted);
+    font-size: 17px;
+}
+.auth-eye:hover {
+    background: var(--ng-mint-50);
+    color: var(--ng-teal);
+}
+.auth-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 22px;
+    font-size: 13.5px;
+}
+.auth-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ng-ink-soft);
+    cursor: pointer;
+}
+.auth-check input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--ng-teal);
+}
+.auth-hint {
+    color: var(--ng-muted);
+}
+.auth-btn {
+    width: 100%;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--ng-teal);
+    color: #fff;
+    font: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    box-shadow: 0 14px 26px -14px rgba(15, 118, 110, 0.9);
+    transition: background 0.15s ease, transform 0.15s ease;
+    cursor: pointer;
+}
+.auth-btn:hover:not(:disabled) {
+    background: var(--ng-teal-hover);
+    transform: translateY(-1px);
+}
+.auth-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+.auth-btn:focus-visible,
+.auth-eye:focus-visible,
+.auth-link:focus-visible {
+    outline: 3px solid var(--ng-coral);
+    outline-offset: 2px;
+}
+.auth-secondary {
+    margin-top: 12px;
+    background: #fff;
+    color: var(--ng-teal);
+    box-shadow: inset 0 0 0 1.5px var(--ng-mint-300);
+}
+.auth-secondary:hover:not(:disabled) {
+    background: var(--ng-mint-50);
+}
+.auth-alert {
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.auth-alert.show {
+    display: flex;
+}
+.auth-alert.error {
+    background: #fff1ee;
+    border: 1px solid var(--ng-peach-200);
+    color: var(--ng-coral-ink);
+}
+.auth-alert.info {
+    background: var(--ng-mint-50);
+    border: 1px solid var(--ng-mint-200);
+    color: var(--ng-ink);
+}
+.auth-alert i {
+    font-size: 17px;
+    margin-top: 1px;
+}
+.auth-foot {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--ng-line);
+    font-size: 13px;
+    color: var(--ng-muted);
+    text-align: center;
+}
+.auth-link {
+    color: var(--ng-teal);
+    font-weight: 700;
+    text-decoration: none;
+}
+.auth-link:hover {
+    color: var(--ng-coral);
+}
+
+/* Thước đo độ mạnh mật khẩu */
+.pw-meter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 9px;
+}
+.pw-meter span {
+    height: 5px;
+    border-radius: 3px;
+    background: #e6efed;
+    transition: background 0.2s ease;
+}
+.pw-meter[data-level="1"] span:nth-child(-n + 1) { background: var(--ng-coral); }
+.pw-meter[data-level="2"] span:nth-child(-n + 2) { background: #f2b46a; }
+.pw-meter[data-level="3"] span:nth-child(-n + 3) { background: var(--ng-mint-500); }
+.pw-meter[data-level="4"] span:nth-child(-n + 4) { background: var(--ng-teal); }
+.pw-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 9px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12.5px;
+    color: var(--ng-muted);
+}
+.pw-rules li::before {
+    content: "○ ";
+}
+.pw-rules li.ok {
+    color: var(--ng-teal);
+}
+.pw-rules li.ok::before {
+    content: "● ";
+}
+
+@media (max-width: 860px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+        border-radius: 22px;
+    }
+    .auth-hero {
+        padding: 28px 26px;
+    }
+    .auth-hero h1 {
+        margin-top: 0;
+        padding-top: 22px;
+        font-size: 24px;
+    }
+    .auth-features {
+        display: none;
+    }
+    .auth-hero > p {
+        margin-bottom: 0;
+    }
+    .auth-card {
+        padding: 30px 24px 28px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .auth-btn,
+    .auth-input input {
+        transition: none;
+    }
+}
+
+/* =====================================================================
+   Bố cục gọn (một thẻ ở giữa) — dùng cho đăng nhập và đổi mật khẩu
+   ===================================================================== */
+body.auth-page {
+    background:
+        radial-gradient(900px 420px at 50% -160px, #d6f1ea 0, transparent 70%),
+        #f6f9f8;
+    padding: 40px 16px;
+}
+.auth-box {
+    width: min(420px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+}
+.auth-box-brand {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ng-ink);
+    text-decoration: none;
+}
+.auth-box-brand strong {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+.auth-box-brand small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ng-muted);
+}
+.auth-box .auth-brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    font-size: 21px;
+}
+.auth-box .auth-card {
+    padding: 30px 30px 24px;
+    background: #fff;
+    border: 1px solid #e3eeeb;
+    border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(19, 78, 74, 0.04), 0 18px 40px -28px rgba(19, 78, 74, 0.35);
+}
+.auth-title {
+    margin: 0 0 4px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ng-ink);
+}
+.auth-box .auth-card .lead {
+    margin: 0 0 22px;
+    font-size: 14px;
+}
+.auth-box .eyebrow {
+    margin-bottom: 12px;
+}
+.auth-box .auth-field {
+    margin-bottom: 14px;
+}
+.auth-box .auth-input input {
+    height: 46px;
+    border-color: #dfe9e6;
+    background: #fff;
+}
+.auth-box .auth-row {
+    margin: 2px 0 20px;
+}
+.auth-box .auth-btn {
+    height: 48px;
+    font-size: 15px;
+    box-shadow: 0 8px 18px -12px rgba(15, 118, 110, 0.9);
+}
+.auth-box .auth-btn i {
+    transition: transform 0.15s ease;
+}
+.auth-box .auth-btn:hover:not(:disabled) i {
+    transform: translateX(3px);
+}
+.auth-help {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid #edf3f1;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ng-muted);
+}
+.auth-help i {
+    color: var(--ng-mint-500);
+    margin-top: 1px;
+}
+.auth-copy {
+    margin: 0;
+    text-align: center;
+    font-size: 12.5px;
+    color: #94aba7;
+}
+.auth-box .auth-foot {
+    margin-top: 18px;
+    padding-top: 14px;
+}
+@media (max-width: 480px) {
+    .auth-box .auth-card {
+        padding: 24px 20px 20px;
+        border-radius: 18px;
+    }
+}
+.auth-box .auth-secondary {
+    box-shadow: inset 0 0 0 1.5px var(--ng-mint-200);
+}
+.auth-box .auth-card .lead {
+    line-height: 1.55;
+}

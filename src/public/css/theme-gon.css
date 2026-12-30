@@ -1,0 +1,435 @@
+/* =====================================================================
+   theme-gon.css — Dọn gọn giao diện giảng viên (nạp SAU theme-ngoc.css)
+   GIỮ NGUYÊN màu pastel xanh ngọc · hồng đào của theme-ngoc.css,
+   chỉ bỏ các chi tiết trang trí gây rối mắt và làm bố cục gọn hơn:
+   - bỏ chấm bi, mảng chéo, vạch chéo, vòng tròn trang trí, nền loang nhiều góc
+   - bóng đổ nhẹ hơn, khoảng cách gọn hơn
+   ===================================================================== */
+
+/* ---------- Nền trang: một vệt màu nhẹ thay vì loang 4 góc ---------- */
+html body[data-layout="lms"] {
+    background:
+        radial-gradient(1100px 420px at 50% -180px, rgba(191, 234, 223, 0.55), transparent 70%),
+        #f4faf8 !important;
+}
+
+/* ---------- Dải tiêu đề: giữ màu, bỏ hoạ tiết ---------- */
+html body[data-layout="lms"] .catalog-heading::before,
+html body[data-layout="lms"] .catalog-heading::after {
+    display: none !important;
+}
+html body[data-layout="lms"] .catalog-heading,
+html body[data-layout="lms"] .welcome-banner {
+    background: linear-gradient(110deg, #cdeee5 0%, #dcf2ef 50%, #ffe9e2 100%) !important;
+    box-shadow: 0 10px 26px -22px rgba(15, 118, 110, 0.55) !important;
+}
+html body[data-layout="lms"] .catalog-heading {
+    min-height: 0 !important;
+    margin-top: 22px !important;
+    margin-bottom: 20px !important;
+    padding: 46px 32px 26px !important;
+    border-radius: 22px !important;
+}
+html body[data-layout="lms"] .catalog-heading h1 {
+    font-size: clamp(22px, 2vw, 28px) !important;
+    padding-bottom: 10px !important;
+}
+html body[data-layout="lms"] .catalog-heading h1::after {
+    width: 44px !important;
+    height: 3px !important;
+}
+html body[data-layout="lms"] .catalog-heading p {
+    margin-top: 10px !important;
+    font-size: 14px !important;
+}
+html body[data-layout="lms"] .catalog-heading .eyebrow {
+    top: 16px !important;
+}
+html body[data-layout="lms"] .catalog-heading .btn,
+html body[data-layout="lms"] .catalog-heading .catalog-primary {
+    padding: 10px 18px !important;
+    box-shadow: 0 6px 14px -10px rgba(15, 118, 110, 0.8) !important;
+}
+
+/* Banner Tổng quan: bỏ quả cầu mờ và lấp lánh, giữ hình sách */
+html body[data-layout="lms"] .welcome-banner .orb,
+html body[data-layout="lms"] .welcome-banner .sparkle {
+    display: none !important;
+}
+
+/* ---------- Thẻ thống kê: giữ nền màu, bỏ vòng tròn, bớt bóng ---------- */
+html body[data-layout="lms"] .catalog-page .catalog-stat::before,
+html body[data-layout="lms"] .catalog-page .catalog-stat::after,
+html body[data-layout="lms"] .stat-card .stat-shape,
+html body[data-layout="lms"] .lms-statbar-item::after {
+    display: none !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat {
+    padding: 18px 20px !important;
+    border-radius: 16px !important;
+    animation: none !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat,
+html body[data-layout="lms"] .stat-card:not(.page-card) {
+    box-shadow: 0 8px 20px -18px var(--st-icon) !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat:hover,
+html body[data-layout="lms"] .stat-card:not(.page-card):hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 24px -16px var(--st-icon) !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat strong {
+    font-size: 1.95rem !important;
+}
+html body[data-layout="lms"] .catalog-page .catalog-stat:is(.stat-blue, .stat-purple, .stat-green, .stat-amber) .catalog-stat-icon,
+html body[data-layout="lms"] .stat-card:not(.page-card) .stat-icon {
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: 13px !important;
+    box-shadow: none !important;
+}
+
+/* Hàng thống kê trang Học phần: gọn lại */
+html body[data-layout="lms"] .lms-statbar {
+    gap: 14px;
+    margin-bottom: 22px;
+}
+html body[data-layout="lms"] .lms-statbar-item {
+    padding: 14px 16px;
+    border-radius: 16px;
+}
+
+/* ---------- Khung nội dung: bóng nhẹ, đồng đều ---------- */
+html body[data-layout="lms"] :is(.catalog-panel, .panel, .date-card, .page-card, .course-toolbar) {
+    box-shadow: 0 1px 2px rgba(15, 78, 74, 0.04), 0 10px 24px -22px rgba(15, 118, 110, 0.45) !important;
+}
+html body[data-layout="lms"] .course-toolbar {
+    padding: 10px !important;
+    margin-bottom: 16px !important;
+}
+
+/* ---------- Ô học phần: giữ màu bìa, bỏ chấm bi và vòng tròn ---------- */
+html body[data-layout="lms"] .course-grid {
+    gap: 18px;
+}
+html body[data-layout="lms"] .course-cover {
+    height: 88px !important;
+    background: linear-gradient(135deg, var(--c1), var(--c2)) !important;
+}
+html body[data-layout="lms"] .course-body {
+    padding-top: 32px !important;
+}
+html body[data-layout="lms"] .course-card {
+    box-shadow: 0 8px 20px -18px var(--ink) !important;
+}
+html body[data-layout="lms"] .course-card:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 14px 28px -20px var(--ink) !important;
+}
+html body[data-layout="lms"] .course-state,
+html body[data-layout="lms"] .course-code {
+    box-shadow: none !important;
+}
+html body[data-layout="lms"] .course-foot {
+    border-top-style: solid !important;
+    border-top-color: #edf3f1 !important;
+}
+
+/* ---------- Nút nổi Mục lục / Tiện ích: nhỏ gọn hơn ---------- */
+@media (min-width: 1860px) {
+    html body[data-layout="lms"]:not(.lms-toc-docked) .lms-float {
+        height: 38px;
+        font-size: 13px;
+    }
+}
+
+/* Màn hình chào khi giảng viên chưa có học phần */
+html body[data-layout="lms"] .course-empty.course-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 46px 24px;
+    border: 1.5px dashed #bfe0d8;
+    background: linear-gradient(180deg, #f1fbf8, #ffffff);
+}
+html body[data-layout="lms"] .course-welcome > i {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    margin: 0 0 6px;
+    border-radius: 18px;
+    background: #dcf5ee;
+    color: #0f766e;
+    font-size: 28px;
+}
+html body[data-layout="lms"] .course-welcome strong {
+    font-size: 18px;
+    color: #134e4a;
+}
+html body[data-layout="lms"] .course-welcome span {
+    max-width: 52ch;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #5f7d79;
+}
+html body[data-layout="lms"] .course-welcome .btn {
+    margin-top: 10px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+/* =====================================================================
+   GIAO DIỆN GỌN CHO HỆ THỐNG GIÁO DỤC (bản 2)
+   Nguyên tắc: mỗi trang chỉ có tiêu đề + 1 dòng mô tả + nút chính, rồi tới
+   nội dung làm việc. Bỏ các khối không giúp thao tác:
+   - dải tiêu đề màu loang, breadcrumb, gạch chân trang trí
+   - hàng thẻ thống kê lặp lại ở các trang con (số liệu đã có ở Tổng quan và ở bảng)
+   - hai nút nổi Mục lục / Tiện ích, ô tìm kiếm và chuông thông báo không hoạt động
+   ===================================================================== */
+html body[data-layout="lms"] {
+    background: #f6f8f8 !important;
+}
+
+/* Tiêu đề trang: nền trắng phẳng, chữ đậm màu, không hoạ tiết */
+html body[data-layout="lms"] .catalog-heading {
+    align-items: center !important;
+    margin: 22px 0 18px !important;
+    padding: 18px 22px !important;
+    border: 1px solid #e3ebe9 !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    color: #1f2d2b !important;
+}
+html body[data-layout="lms"] .catalog-heading h1 {
+    padding: 0 !important;
+    font-size: 1.45rem !important;
+    color: #16302c !important;
+    -webkit-text-fill-color: #16302c !important;
+    text-shadow: none !important;
+}
+html body[data-layout="lms"] .catalog-heading h1::after,
+html body[data-layout="lms"] .catalog-heading .eyebrow {
+    display: none !important;
+}
+html body[data-layout="lms"] .catalog-heading p {
+    margin-top: 4px !important;
+    color: #5b6b68 !important;
+}
+html body[data-layout="lms"] .catalog-heading .btn,
+html body[data-layout="lms"] .catalog-heading .catalog-primary {
+    box-shadow: none !important;
+}
+
+/* Hàng thẻ thống kê ở trang con: ẩn (vẫn xem ở trang Tổng quan) */
+html body[data-layout="lms"] .catalog-stats,
+html body[data-layout="lms"] .lms-statbar,
+html body[data-layout="lms"] .row:has(> [class*="col"] > .stat-card.page-card) {
+    display: none !important;
+}
+
+/* Khung nội dung: viền mảnh, bóng rất nhẹ */
+html body[data-layout="lms"] .catalog-panel,
+html body[data-layout="lms"] .page-card,
+html body[data-layout="lms"] .panel {
+    border: 1px solid #e3ebe9 !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+html body[data-layout="lms"] .catalog-heading-icon,
+html body[data-layout="lms"] .heading-icon {
+    display: none !important;
+}
+
+/* Mục lục: giữ lại (nút nổi bên trái); không dùng ngăn Tiện ích */
+.lms-float-right,
+#lmsTools {
+    display: none !important;
+}
+
+/* ---------- Trang Tổng quan ---------- */
+.dash-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 16px;
+}
+.dash-head h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #16302c;
+}
+.dash-head p {
+    margin: 4px 0 0;
+    color: #5b6b68;
+}
+.dash-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: #0f766e;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+.dash-primary:hover {
+    background: #0b5f58;
+    color: #fff;
+}
+.dash-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.dash-steps a {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 1px solid #e3ebe9;
+    border-radius: 14px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+}
+.dash-steps a:hover {
+    border-color: #2a9d8f;
+    background: #f3fbf9;
+}
+.dash-steps b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e6f5f2;
+    color: #0f766e;
+}
+.dash-steps strong {
+    display: block;
+    color: #16302c;
+}
+.dash-steps small {
+    color: #6b7c79;
+}
+html body[data-layout="lms"] .bottom-grid.is-single {
+    grid-template-columns: 1fr !important;
+}
+html body[data-layout="lms"] .stats-grid .stat-card {
+    background: #fff !important;
+    border: 1px solid #e3ebe9 !important;
+    box-shadow: none !important;
+}
+html body[data-layout="lms"] .stats-grid .stat-chip,
+html body[data-layout="lms"] .stats-grid .stat-shape {
+    display: none !important;
+}
+@media (max-width: 900px) {
+    .dash-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 520px) {
+    .dash-steps {
+        grid-template-columns: 1fr;
+    }
+}
+html body[data-layout="lms"] .stats-grid .stat-trend,
+html body[data-layout="lms"] .stats-grid .stat-arrow {
+    display: none !important;
+}
+html body[data-layout="lms"] .stats-grid .stat-card {
+    padding: 16px 18px !important;
+    min-height: 0 !important;
+}
+
+/* Khung "Ma trận ngân hàng câu hỏi": bỏ dòng tiêu đề lặp, chữ màu trầm */
+.bm-box .bm-eyebrow {
+    display: none;
+}
+.bm-box .bm-head h3 {
+    color: #16302c !important;
+    font-size: 1.05rem;
+}
+
+/* Nút trên tiêu đề: cùng cỡ, chỉ một nút nổi bật */
+html body[data-layout="lms"] .catalog-heading .qb-actions .btn {
+    padding: 9px 16px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+}
+html body[data-layout="lms"] .catalog-heading .qb-actions .btn-light {
+    background: #fff !important;
+    border: 1px solid #d6e2df !important;
+    color: #1f3b37 !important;
+}
+html body[data-layout="lms"] .qb-section-title > i {
+    display: none !important;
+}
+html body[data-layout="lms"] .stats-grid .stat-top {
+    display: none !important;
+}
+html body[data-layout="lms"] .stats-grid .stat-number {
+    margin: 2px 0 !important;
+}
+
+/* Trang Sinh đề: tiêu đề cùng kiểu các trang khác, chữ màu trầm */
+html body[data-layout="lms"] .sd-top {
+    margin: 22px 0 18px;
+    padding: 18px 22px;
+    border: 1px solid #e3ebe9;
+    border-radius: 16px;
+    background: #fff;
+}
+html body[data-layout="lms"] .sd-top h1,
+html body[data-layout="lms"] .sd-card-title,
+html body[data-layout="lms"] .sd-done h2 {
+    color: #16302c !important;
+    -webkit-text-fill-color: #16302c !important;
+}
+html body[data-layout="lms"] .sd-top h1 {
+    font-size: 1.45rem;
+}
+html body[data-layout="lms"] .sd-top p {
+    color: #5b6b68;
+}
+html body[data-layout="lms"] .sd-card {
+    border-color: #e3ebe9;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+/* Tổng quan: nhãn loại đề dưới tên đề */
+.exam-kind {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7f7b;
+}
+
+/* Đề đã duyệt: nhãn loại đề */
+.dt-kind {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: 2px;
+    background: #e6f4f1;
+    color: #0f766e;
+}
+.dt-kind.is-thi {
+    background: #fdeee8;
+    color: #b4532a;
+}

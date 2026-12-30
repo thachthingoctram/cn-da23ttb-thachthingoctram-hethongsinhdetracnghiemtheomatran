@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Ma trận đề | Quản trị QuizMatrix</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="/css/admin.css?v=7" />
+        <style>
+            /* Biểu tượng thao tác: mỗi loại một màu, cố định vị trí để các dòng thẳng cột */
+            .adm-actions { justify-content: flex-end; }
+            .adm-act-blank { display: inline-block; width: 34px; height: 34px; }
+            .adm-act.is-excel { color: #1d7a45; }
+            .adm-act.is-excel:hover { background: #e6f5ec; border-color: #a7dcbc; color: #14532d; }
+            .adm-act.is-apply { color: #0f766e; }
+            .adm-act.is-pause { color: #b26a00; }
+            .adm-act.is-pause:hover { background: #fff4e0; border-color: #f5cf8e; color: #7a4a00; }
+            .adm-act.is-stop { color: #64748b; }
+            .adm-act.is-stop:hover { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+            .adm-act.danger { color: #c2410c; }
+            /* Ma trận mới (tạo trong 7 ngày): nhãn "Mới" + vạch màu đầu dòng; vừa lưu thì nháy sáng */
+            .qm-new { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700;
+                letter-spacing: 0.02em; vertical-align: 2px; background: #ff7a59; color: #fff; }
+            tr.is-new > td:first-child { box-shadow: inset 4px 0 0 #ff7a59; }
+            tr.is-new > td { background: #fff8f4; }
+            tr.is-just > td { animation: qmJust 2.4s ease; }
+            @keyframes qmJust { 0%, 35% { background: #ffe2d6; } 100% { background: #fff8f4; } }
+            /* Hộp hỏi lại khi đóng */
+            #importForm { position: relative; }
+            .adm-ask { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(15, 40, 36, 0.35); border-radius: inherit; animation: admAskIn 0.15s ease; }
+            .adm-ask-card { width: min(420px, 100%); padding: 22px 22px 18px; border-radius: 16px; background: #fff; box-shadow: 0 18px 50px rgba(15, 40, 36, 0.25); text-align: center; }
+            .adm-ask-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff4e0; color: #b26a00; font-size: 22px; margin-bottom: 10px; }
+            .adm-ask-card h6 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+            .adm-ask-card p { margin: 0 0 16px; color: var(--ng-muted, #5b6f6b); }
+            .adm-ask-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+            @keyframes admAskIn { from { opacity: 0; } to { opacity: 1; } }
+        </style>
+    </head>
+    <body class="adm-compact" data-layout="admin" data-page-title="Ma trận đề">
+        <div id="sidebar-container"></div>
+        <div class="adm-main">
+            <div id="header-container"></div>
+            <main class="adm-content">
+                <section class="adm-hero">
+                    <div class="adm-hero-copy">
+                        <span class="adm-eyebrow"><i class="bi bi-grid-3x3-gap"></i> Quản trị › Ma trận đề</span>
+                        <h1>Ma trận đề thi</h1>
+                    </div>
+                    <div class="adm-hero-actions">
+                        <a class="adm-btn adm-btn-ghost" id="templateLink" href="/api/admin/matran/template"><i class="bi bi-file-earmark-word"></i> Tải file mẫu</a>
+                        <button class="adm-btn adm-btn-primary" type="button" id="importBtn"><i class="bi bi-upload"></i> Import ma trận</button>
+                    </div>
+                </section>
+
+                <section class="adm-stats" aria-label="Thống kê ma trận">
+                    <div class="adm-stat">
+                        <span class="adm-stat-icon"><i class="bi bi-grid-3x3-gap"></i></span>
+                        <div><span>Tổng ma trận</span><strong id="stTotal">—</strong><small id="stCourses">—</small></div>
+                    </div>
+                    <div class="adm-stat sky">
+                        <span class="adm-stat-icon"><i class="bi bi-check2-circle"></i></span>
+                        <div><span>Đang áp dụng</span><strong id="stActive">—</strong><small>Giảng viên dùng để sinh đề</small></div>
+                    </div>
+                    <div class="adm-stat lemon">
+                        <span class="adm-stat-icon"><i class="bi bi-pencil-square"></i></span>
+                        <div><span>Bản nháp</span><strong id="stDraft">—</strong><small>Giảng viên chưa thấy</small></div>
+                    </div>
+                    <div class="adm-stat peach">
+                        <span class="adm-stat-icon"><i class="bi bi-archive"></i></span>
+                        <div><span>Đã lưu trữ</span><strong id="stArchived">—</strong><small>Giữ lại để truy vết đề cũ</small></div>
+                    </div>
+                </section>
+
+                <section class="adm-panel">
+                    <div class="adm-panel-head">
+                        <div class="adm-panel-title">
+                            <i class="bi bi-list-ul"></i>
+                            <div><h2>Danh sách ma trận</h2></div>
+                        </div>
+                        <span class="adm-count d-none" id="matrixCount" aria-hidden="true"></span>
+                    </div>
+                    <div class="adm-toolbar">
+                        <label class="adm-search">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input id="keyword" type="search" placeholder="Tìm tên ma trận, học phần…" aria-label="Tìm ma trận" />
+                        </label>
+                        <select class="form-select" id="courseFilter" aria-label="Lọc theo học phần">
+                            <option value="">Tất cả học phần</option>
+                        </select>
+                        <select class="form-select" id="statusFilter" aria-label="Lọc theo trạng thái">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="DANG_SU_DUNG">Đang áp dụng</option>
+                            <option value="NHAP">Bản nháp</option>
+                            <option value="DA_LUU_TRU">Đã lưu trữ</option>
+                        </select>
+                    </div>
+                    <div class="adm-table-wrap">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Ma trận</th>
+                                    <th>Học phần</th>
+                                    <th class="text-end">Số câu</th>
+                                    <th>Dễ · TB · Khó</th>
+                                    <th class="text-end">Đề đã sinh</th>
+                                    <th>Trạng thái</th>
+                                    <th class="text-end">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="matrixRows">
+                                <tr><td colspan="7" class="adm-empty">Đang tải…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="adm-table-foot">
+                        <span id="matrixSummary">—</span>
+                        <button class="adm-btn adm-btn-ghost" type="button" id="refreshBtn" style="height:34px"><i class="bi bi-arrow-clockwise"></i> Làm mới</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Import ma trận -->
+        <div class="modal fade adm-modal" id="importModal" data-qm-noguard tabindex="-1" aria-labelledby="importTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+                <form class="modal-content adm-form" id="importForm" novalidate>
+                    <div class="modal-header">
+                        <div>
+                            <small>Ma trận đề</small>
+                            <h5 class="modal-title" id="importTitle">Import ma trận từ file Word</h5>
+                            <p>Kiểm tra file trước, chỉ lưu khi không còn lỗi.</p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="adm-steps">
+                            <div><b>1</b><span>Chọn học phần và tải file mẫu Word (đã điền sẵn Môn học và các CĐR đang có).</span></div>
+                            <div><b>2</b><span>Điền Số lượng câu hỏi, Thời gian, số câu Dễ / TB / Khó từng CĐR rồi chọn file .docx / .doc.</span></div>
+                            <div><b>3</b><span>Bấm Kiểm tra, sửa lỗi nếu có, rồi Lưu ma trận.</span></div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label" for="iCourse">Học phần <span class="text-danger">*</span></label>
+                                <select class="form-select" id="iCourse" required><option value="">Chọn học phần</option></select>
+                                <div class="form-text"><a href="#" id="iTemplate"><i class="bi bi-download"></i> Tải file mẫu cho học phần này</a></div>
+                            </div>
+                            <div class="col-12">
+                                <label class="adm-drop" id="iDrop" for="iFile">
+                                    <i class="bi bi-file-earmark-arrow-up"></i>
+                                    <span><strong id="iFileName">Chọn hoặc kéo thả file ma trận</strong><small>Word .docx hoặc .doc theo file mẫu · tối đa 2 MB</small></span>
+                                </label>
+                                <input class="d-none" type="file" id="iFile" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" />
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="iDraft" />
+                                    <label class="form-check-label" for="iDraft">Lưu nháp (giảng viên chưa thấy, áp dụng sau)</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="adm-error" id="importError" role="alert"></div>
+                        <div class="adm-result d-none" id="importResult" aria-live="polite"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="adm-btn adm-btn-ghost" data-bs-dismiss="modal">Đóng</button>
+                        <button type="button" class="adm-btn adm-btn-soft" id="checkBtn"><i class="bi bi-shield-check"></i> Kiểm tra file</button>
+                        <button type="submit" class="adm-btn adm-btn-primary" id="commitBtn" disabled><i class="bi bi-check2"></i> Lưu ma trận</button>
+                    </div>
+                    <!-- Hỏi lại khi đóng mà file chưa được lưu -->
+                    <div class="adm-ask d-none" id="closeAsk" role="alertdialog" aria-modal="true" aria-labelledby="closeAskTitle" aria-describedby="closeAskText">
+                        <div class="adm-ask-card">
+                            <span class="adm-ask-icon"><i class="bi bi-question-lg"></i></span>
+                            <h6 id="closeAskTitle">Lưu ma trận trước khi đóng?</h6>
+                            <p id="closeAskText">File đã kiểm tra hợp lệ nhưng chưa được lưu.</p>
+                            <div class="adm-ask-actions">
+                                <button type="button" class="adm-btn adm-btn-ghost" id="askStay">Ở lại</button>
+                                <button type="button" class="adm-btn adm-btn-ghost text-danger" id="askDiscard">Đóng không lưu</button>
+                                <button type="button" class="adm-btn adm-btn-primary" id="askSave"><i class="bi bi-check2"></i> Lưu và đóng</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Chi tiết ma trận -->
+        <div class="modal fade adm-modal" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div>
+                            <small>Chi tiết ma trận</small>
+                            <h5 class="modal-title" id="detailTitle">Ma trận</h5>
+                            <p id="detailSub"></p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body" id="detailBody"></div>
+                    <div class="modal-footer">
+                        <a class="adm-btn adm-btn-ghost me-auto" id="detailExport" href="#"><i class="bi bi-file-earmark-excel"></i> Tải file ma trận</a>
+                        <button type="button" class="adm-btn adm-btn-primary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/layout.js?v=10"></script>
+        <script src="/js/admin-common.js?v=1"></script>
+        <script src="/js/admin-matrix.js?v=11"></script>
+    </body>
+</html>

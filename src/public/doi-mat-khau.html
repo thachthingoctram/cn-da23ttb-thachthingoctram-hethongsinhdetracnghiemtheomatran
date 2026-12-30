@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Đổi mật khẩu | QuizMatrix</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/css/auth.css?v=3" />
+    </head>
+    <body class="auth-page">
+        <main class="auth-box">
+            <a class="auth-box-brand" href="/">
+                <span class="auth-brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                <span>
+                    <strong>QuizMatrix</strong>
+                    <small>Sinh đề thi theo ma trận</small>
+                </span>
+            </a>
+            <section class="auth-card">
+                <span class="eyebrow"><i class="bi bi-key"></i> <span id="eyebrowText">Bảo mật tài khoản</span></span>
+                <h1 class="auth-title" id="pageTitle">Đổi mật khẩu</h1>
+                <p class="lead" id="pageLead">Cập nhật mật khẩu đăng nhập của bạn.</p>
+
+                <div class="auth-alert" id="alert" role="alert"></div>
+
+                <form id="changeForm" novalidate>
+                    <div class="auth-field">
+                        <label for="currentPassword" id="currentLabel">Mật khẩu hiện tại</label>
+                        <div class="auth-input">
+                            <i class="bi bi-lock"></i>
+                            <input id="currentPassword" type="password" autocomplete="current-password" required />
+                            <button type="button" class="auth-eye" data-toggle="currentPassword" aria-label="Hiện mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label for="newPassword">Mật khẩu mới</label>
+                        <div class="auth-input">
+                            <i class="bi bi-shield-lock"></i>
+                            <input id="newPassword" type="password" autocomplete="new-password" required aria-describedby="pwRules" />
+                            <button type="button" class="auth-eye" data-toggle="newPassword" aria-label="Hiện mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <div class="pw-meter" id="pwMeter" data-level="0" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                        <ul class="pw-rules" id="pwRules">
+                            <li data-rule="len">Ít nhất 8 ký tự</li>
+                            <li data-rule="letter">Có chữ cái</li>
+                            <li data-rule="digit">Có chữ số</li>
+                        </ul>
+                    </div>
+                    <div class="auth-field">
+                        <label for="confirmPassword">Nhập lại mật khẩu mới</label>
+                        <div class="auth-input">
+                            <i class="bi bi-shield-check"></i>
+                            <input id="confirmPassword" type="password" autocomplete="new-password" required />
+                        </div>
+                    </div>
+                    <button class="auth-btn" type="submit" id="submitBtn">
+                        <i class="bi bi-check2-circle"></i> Lưu mật khẩu mới
+                    </button>
+                    <button class="auth-btn auth-secondary" type="button" id="backBtn">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </button>
+                </form>
+
+                <div class="auth-foot">
+                    <a class="auth-link" href="#" id="logoutLink">Đăng xuất</a>
+                </div>
+            </section>
+        </main>
+        <script src="/js/auth-pages.js?v=2"></script>
+    </body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Chi tiết học phần | QuizMatrix</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/catalog.css" />
+        <link rel="stylesheet" href="/css/lms.css?v=12" />
+        <link rel="stylesheet" href="/css/theme-ngoc.css?v=5" />
+        <link rel="stylesheet" href="/css/theme-gon.css?v=8" />
+        <link rel="stylesheet" href="/css/quizmatrix.css?v=14" />
+        <style>
+            .cd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+            .cd-stats > div { position: relative; background: #fff; border: 1px solid rgba(15, 118, 110, 0.14); border-radius: 16px; padding: 0.85rem 1rem 0.85rem 3.3rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04); }
+            .cd-stats i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 10px; background: rgba(15, 118, 110, 0.1); color: #0f766e; }
+            .cd-stats span { display: block; font-size: 0.78rem; color: #64748b; }
+            .cd-stats strong { font-size: 1.35rem; line-height: 1.2; color: #0f172a; }
+            .cd-back { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; text-decoration: none; margin-bottom: 0.75rem; }
+            .cd-head-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+            .cd-pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: rgba(15, 118, 110, 0.08); color: #0f5e57; }
+            .cd-pill.is-off { background: rgba(220, 38, 38, 0.08); color: #b91c1c; }
+            .cd-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+            @media (max-width: 991px) { .cd-grid { grid-template-columns: 1fr; } }
+            .cd-panel { margin-bottom: 1.25rem; }
+            .cd-panel .catalog-panel-heading h2 { font-size: 1.05rem; margin: 0; }
+            .cd-panel .catalog-panel-heading p { margin: 0; }
+            .cd-table { margin: 0; }
+            .cd-table th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; white-space: nowrap; }
+            .cd-table td { vertical-align: top; font-size: 0.92rem; }
+            .cd-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+            .cd-table tfoot td { font-weight: 700; border-top: 2px solid rgba(15, 118, 110, 0.2); }
+            .cd-chip { display: inline-block; font-family: ui-monospace, monospace; font-size: 0.78rem; padding: 0.05rem 0.45rem; border-radius: 6px; background: rgba(15, 118, 110, 0.1); margin: 0 0.2rem 0.2rem 0; }
+            .cd-muted { color: #94a3b8; }
+            .cd-zero { color: #cbd5e1; }
+            .cd-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #f1f5f9; margin: 0.5rem 0 0.35rem; }
+            .cd-bar span { display: block; height: 100%; }
+            .cd-bar .lv-de { background: #34d399; }
+            .cd-bar .lv-tb { background: #fbbf24; }
+            .cd-bar .lv-kho { background: #f87171; }
+            .cd-legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.85rem; }
+            .cd-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 0.3rem; vertical-align: -1px; }
+            .cd-list { list-style: none; padding: 0; margin: 0; }
+            .cd-list li { padding: 0.6rem 0; border-bottom: 1px solid #f1f5f9; }
+            .cd-list li:last-child { border-bottom: 0; }
+            .cd-list small { display: block; color: #64748b; }
+            .cd-empty { color: #94a3b8; font-size: 0.9rem; padding: 0.75rem 0; }
+            .cd-kv { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.9rem; font-size: 0.92rem; }
+            .cd-kv dt { color: #64748b; font-weight: 500; }
+            .cd-kv dd { margin: 0; font-weight: 600; }
+        </style>
+    </head>
+    <body data-layout="lms" data-nav-path="/hocphan.html">
+        <div class="app-shell">
+            <div id="sidebar-container"></div>
+            <main class="main-area">
+                <div id="header-container"></div>
+                <div class="page-content container-fluid px-3 px-lg-4 py-4 catalog-page">
+                    <header class="cd-hero">
+                        <div>
+                            <a class="cd-back" href="/hocphan.html"><i class="bi bi-arrow-left"></i> Học phần</a>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <h1 id="cdName">Đang tải…</h1>
+                                <span class="cd-code" id="cdCode">—</span>
+                            </div>
+                            <p id="cdDesc"></p>
+                            <div class="cd-head-meta" id="cdMeta"></div>
+                        </div>
+                        <a class="cd-hero-cta d-none" id="cdGenerate" href="/sinhde.html">Sinh đề từ ma trận <i class="bi bi-arrow-right"></i></a>
+                    </header>
+
+                    <div id="cdAlert"></div>
+
+                    <section class="cd-stats" aria-label="Thống kê học phần">
+                        <div><i class="bi bi-journal-text"></i><span>Chương</span><strong id="stChapters">—</strong></div>
+                        <div><i class="bi bi-bullseye"></i><span>Chuẩn đầu ra</span><strong id="stOutcomes">—</strong></div>
+                        <div><i class="bi bi-patch-question"></i><span>Câu hỏi hoạt động</span><strong id="stQuestions">—</strong></div>
+                        <div><i class="bi bi-bar-chart"></i><span>Dễ · TB · Khó</span><strong id="stLevels">—</strong></div>
+                        <div><i class="bi bi-grid-3x3-gap"></i><span>Ma trận áp dụng</span><strong id="stMatrices">—</strong></div>
+                        <div><i class="bi bi-file-earmark-check"></i><span>Đề đã duyệt</span><strong id="stExams">—</strong></div>
+                    </section>
+
+                    <!-- Chương và chuẩn đầu ra -->
+                    <section class="catalog-panel cd-panel mt-4">
+                        <div class="catalog-panel-heading">
+                            <div class="catalog-title-group"><div><h2>Chương và chuẩn đầu ra</h2></div></div>
+                            <div class="qm-seg" role="tablist" aria-label="Xem theo">
+                                <button type="button" role="tab" aria-selected="true" data-cd-tab="chapters">Theo chương</button>
+                                <button type="button" role="tab" aria-selected="false" data-cd-tab="outcomes">Theo CĐR</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive p-3" data-cd-pane="chapters">
+                            <table class="table cd-table">
+                                <thead>
+                                    <tr>
+                                        <th>Mã</th>
+                                        <th>Tên chương</th>
+                                        <th>Chuẩn đầu ra</th>
+                                        <th class="num">Dễ</th>
+                                        <th class="num">TB</th>
+                                        <th class="num">Khó</th>
+                                        <th class="num">Tổng</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="chapterBody"><tr><td colspan="7" class="cd-empty">Đang tải…</td></tr></tbody>
+                                <tfoot id="chapterFoot"></tfoot>
+                            </table>
+                        </div>
+                        <div class="table-responsive p-3 d-none" data-cd-pane="outcomes">
+                            <table class="table cd-table">
+                                <thead>
+                                    <tr>
+                                        <th>Mã</th>
+                                        <th>Nội dung chuẩn đầu ra</th>
+                                        <th>Thuộc chương</th>
+                                        <th class="num">Dễ</th>
+                                        <th class="num">TB</th>
+                                        <th class="num">Khó</th>
+                                        <th class="num">Tổng</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="outcomeBody"><tr><td colspan="7" class="cd-empty">Đang tải…</td></tr></tbody>
+                                <tfoot id="outcomeFoot"></tfoot>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Câu hỏi của học phần -->
+                    <section class="catalog-panel cd-panel" id="cdQuestions">
+                        <div class="catalog-panel-heading">
+                            <div class="catalog-title-group"><div><h2>Câu hỏi <span class="cd-count" id="qCount"></span></h2></div></div>
+                            <a class="btn btn-light btn-sm" href="/questions.html"><i class="bi bi-box-arrow-up-right me-1"></i>Ngân hàng câu hỏi</a>
+                        </div>
+                        <div class="cd-qtools">
+                            <label class="cd-search">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <span class="visually-hidden">Tìm câu hỏi</span>
+                                <input type="search" id="qSearch" placeholder="Tìm theo mã hoặc nội dung…" />
+                            </label>
+                            <label class="visually-hidden" for="qChapter">Chương</label>
+                            <select class="form-select" id="qChapter"><option value="">Tất cả chương</option></select>
+                            <label class="visually-hidden" for="qLevel">Mức độ</label>
+                            <select class="form-select" id="qLevel">
+                                <option value="">Tất cả mức độ</option>
+                                <option value="DE">Dễ</option>
+                                <option value="TRUNG_BINH">Trung bình</option>
+                                <option value="KHO">Khó</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive px-3">
+                            <table class="table cd-table cd-qtable">
+                                <thead>
+                                    <tr>
+                                        <th>Mã</th>
+                                        <th>Nội dung</th>
+                                        <th>Chương · CĐR</th>
+                                        <th>Mức độ</th>
+                                        <th class="num">Đã dùng</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="qBody"><tr><td colspan="5" class="cd-empty">Đang tải…</td></tr></tbody>
+                            </table>
+                        </div>
+                        <div class="cd-qmore">
+                            <span id="qShown"></span>
+                            <button type="button" class="btn btn-light btn-sm d-none" id="qMore">Xem thêm</button>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/layout.js?v=14"></script>
+        <script src="/js/hocphan-chitiet.js?v=3"></script>
+    </body>
+</html>

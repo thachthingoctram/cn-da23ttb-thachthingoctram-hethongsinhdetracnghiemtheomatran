@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Tài khoản người dùng | QuizMatrix</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="/css/admin.css?v=7" />
+    </head>
+    <body data-layout="admin" data-page-title="Tài khoản người dùng">
+        <div id="sidebar-container"></div>
+        <div class="adm-main">
+            <div id="header-container"></div>
+            <main class="adm-content">
+                <section class="adm-hero">
+                    <div class="adm-hero-copy">
+                        <span class="adm-eyebrow"><i class="bi bi-people"></i> Quản trị › Tài khoản</span>
+                        <h1>Tài khoản người dùng</h1>
+                    </div>
+                    <div class="adm-hero-actions">
+                        <button class="adm-btn adm-btn-soft" type="button" id="bulkBtn"><i class="bi bi-people"></i> Tạo hàng loạt</button>
+                        <button class="adm-btn adm-btn-primary" type="button" id="createBtn"><i class="bi bi-person-plus"></i> Cấp tài khoản</button>
+                    </div>
+                </section>
+
+                <section class="adm-panel">
+                    <div class="adm-panel-head">
+                        <div class="adm-panel-title">
+                            <i class="bi bi-person-lines-fill"></i>
+                            <div><h2>Danh sách tài khoản</h2></div>
+                        </div>
+                        <span class="adm-count" id="userCount">0 tài khoản</span>
+                    </div>
+                    <div class="adm-toolbar">
+                        <label class="adm-search">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input id="keyword" type="search" placeholder="Tìm họ tên, email, tên đăng nhập…" aria-label="Tìm tài khoản" />
+                        </label>
+                        <select class="form-select" id="roleFilter" aria-label="Lọc theo vai trò">
+                            <option value="">Tất cả vai trò</option>
+                            <option value="GIANG_VIEN">Giảng viên</option>
+                            <option value="ADMIN">Quản trị viên</option>
+                        </select>
+                        <select class="form-select" id="statusFilter" aria-label="Lọc theo trạng thái">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="HOAT_DONG">Đang hoạt động</option>
+                            <option value="BI_KHOA">Bị khoá</option>
+                            <option value="NGUNG_HOAT_DONG">Ngừng hoạt động</option>
+                            <option value="CHUA_DOI_MAT_KHAU">Chưa đổi mật khẩu</option>
+                        </select>
+                        <select class="form-select" id="unitFilter" aria-label="Lọc theo đơn vị">
+                            <option value="">Tất cả đơn vị</option>
+                        </select>
+                    </div>
+                    <div class="adm-table-wrap">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Người dùng</th>
+                                    <th>Tên đăng nhập</th>
+                                    <th>Vai trò</th>
+                                    <th>Đơn vị</th>
+                                    <th>Trạng thái</th>
+                                    <th>Đăng nhập gần nhất</th>
+                                    <th class="text-end">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userRows">
+                                <tr><td colspan="7" class="adm-empty">Đang tải…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="adm-table-foot">
+                        <span id="userSummary">—</span>
+                        <button class="adm-btn adm-btn-ghost" type="button" id="refreshBtn" style="height:34px"><i class="bi bi-arrow-clockwise"></i> Làm mới</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Tạo / sửa một tài khoản -->
+        <div class="modal fade adm-modal" id="userModal" tabindex="-1" aria-labelledby="userModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form class="modal-content adm-form" id="userForm" novalidate>
+                    <div class="modal-header">
+                        <div>
+                            <small>Tài khoản</small>
+                            <h5 class="modal-title" id="userModalTitle">Cấp tài khoản mới</h5>
+                            <p id="userModalSub">Hệ thống tạo mật khẩu tạm để bạn gửi cho giảng viên.</p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="userId" />
+                        <div class="mb-3">
+                            <span class="form-label d-block">Vai trò</span>
+                            <div class="adm-switch" role="radiogroup" aria-label="Vai trò">
+                                <label><input type="radio" name="vai_tro" value="GIANG_VIEN" checked /><span><i class="bi bi-person-badge"></i> Giảng viên</span></label>
+                                <label><input type="radio" name="vai_tro" value="ADMIN" /><span><i class="bi bi-shield-lock"></i> Quản trị viên</span></label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="fName">Họ và tên <span class="text-danger">*</span></label>
+                            <input class="form-control" id="fName" maxlength="255" placeholder="Nguyễn Văn An" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="fEmail">Email <span class="text-danger">*</span></label>
+                            <input class="form-control" id="fEmail" type="email" maxlength="255" placeholder="an.nv@truong.edu.vn" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="fUsername">Tên đăng nhập</label>
+                            <input class="form-control adm-mono" id="fUsername" maxlength="50" placeholder="Để trống: tự lấy theo email" autocapitalize="none" spellcheck="false" />
+                            <div class="form-text">Chữ thường không dấu, số, dấu chấm, gạch dưới (3–50 ký tự).</div>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label" for="fUnit">Đơn vị công tác</label>
+                            <select class="form-select" id="fUnit"><option value="">Chưa phân đơn vị</option></select>
+                        </div>
+                        <div class="adm-error" id="userError" role="alert"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="adm-btn adm-btn-ghost" data-bs-dismiss="modal">Huỷ</button>
+                        <button type="submit" class="adm-btn adm-btn-primary" id="userSave"><i class="bi bi-check2"></i> <span>Tạo và cấp mật khẩu</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tạo hàng loạt -->
+        <div class="modal fade adm-modal" id="bulkModal" tabindex="-1" aria-labelledby="bulkTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <form class="modal-content adm-form" id="bulkForm" novalidate>
+                    <div class="modal-header">
+                        <div>
+                            <small>Tài khoản giảng viên</small>
+                            <h5 class="modal-title" id="bulkTitle">Cấp tài khoản theo danh sách</h5>
+                            <p>Mỗi dòng một giảng viên: <b>Họ tên, Email</b>. Có thể dán từ Excel hoặc chọn file CSV.</p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-7">
+                                <label class="form-label" for="bulkUnit">Đơn vị cho cả danh sách</label>
+                                <select class="form-select" id="bulkUnit"><option value="">Chưa phân đơn vị</option></select>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label" for="bulkFile">Hoặc chọn file CSV</label>
+                                <input class="form-control" id="bulkFile" type="file" accept=".csv,.txt" />
+                            </div>
+                        </div>
+                        <label class="form-label mt-3" for="bulkText">Danh sách giảng viên</label>
+                        <textarea class="form-control" id="bulkText" rows="8" placeholder="Nguyễn Văn An, an.nv@truong.edu.vn&#10;Trần Thị Bình, binh.tt@truong.edu.vn"></textarea>
+                        <div class="form-text" id="bulkPreview">Chưa có dòng nào.</div>
+                        <div class="adm-error" id="bulkError" role="alert"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="adm-btn adm-btn-ghost" data-bs-dismiss="modal">Huỷ</button>
+                        <button type="submit" class="adm-btn adm-btn-primary" id="bulkSave"><i class="bi bi-people"></i> Tạo tài khoản</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Xác nhận thao tác -->
+        <div class="modal fade adm-modal" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div>
+                            <small>Xác nhận</small>
+                            <h5 class="modal-title" id="confirmTitle">Xác nhận</h5>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body" id="confirmBody"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="adm-btn adm-btn-ghost" data-bs-dismiss="modal">Huỷ</button>
+                        <button type="button" class="adm-btn adm-btn-primary" id="confirmOk">Đồng ý</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/layout.js?v=10"></script>
+        <script src="/js/admin-common.js?v=1"></script>
+        <script src="/js/admin-users.js?v=2"></script>
+    </body>
+</html>
